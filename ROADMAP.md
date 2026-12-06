@@ -406,3 +406,31 @@ This status must be refreshed from the repository and provider tools before each
 - Keep implementation status separate from planned capability.
 - Do not mark a gate passed until its evidence is recorded and independently checked.
 - Preserve superseded decisions and explain why they changed rather than silently erasing history.
+
+
+## 18. Parallel workbench and screen architecture
+
+The system-wide roadmap is organized into parallel work lanes with dedicated screens. The detailed screen and execution model is maintained in [PARALLEL_WORKSTREAMS.md](./PARALLEL_WORKSTREAMS.md).
+
+The lane model is a presentation and coordination layer over shared canonical PML records. It does not create one database per lane and does not replace the system architecture or acceptance gates.
+
+### Workstream-to-lane crosswalk
+
+| Master roadmap workstream | Parallel lane | Dedicated screen |
+|---|---|---|
+| A — Requirements and system contract | L01 | Requirements & Lifecycle |
+| B — Canonical identity and data contracts | L02 | Identity & Data Contracts |
+| C — Storage foundation | L03 | Storage & Infrastructure |
+| D — Event and state engine | L04 | Event, State & Recovery Engine |
+| E — Relationships, catalog, and knowledge | L05 | Knowledge & Relationship Network |
+| F — Ingestion and validation roles | L06 | Ingestion & Validation |
+| G — Execution and AI continuity | L07 | AI Execution & Continuity |
+| H — Provider integration and portability | L08 | Integration & Portability |
+| Security and backup concerns across the roadmap | L09 | Security, Backup & Governance |
+| I — User interface and operations | L10 | Mobile Interface & Operations |
+| K — Release and evolution, plus cross-cutting verification | L11 | Verification & Release |
+
+The lane screens expose their own tasks, inputs, outputs, dependencies, blockers, evidence, and validation. The Overview screen aggregates these states. Shared Network, Decisions, Evidence & Audit, and Checkpoints & Handoffs provide cross-lane views.
+
+Parallel execution is allowed whenever prerequisites are satisfied. Hard dependencies remain explicit. No lane is required to wait for unrelated lanes, and no lane may override the authoritative status of a shared dependency.
+
