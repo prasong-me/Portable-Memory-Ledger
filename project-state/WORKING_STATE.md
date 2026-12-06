@@ -9,6 +9,10 @@
 - Planning baseline: `planning/master-roadmap`
 - Protected scope: do not modify `main`, merge, deploy, or provision external resources as part of this work.
 
+## Governing principles
+
+The owner-provided 15 operating principles are recorded verbatim in [project-state/15_PRINCIPLES.md](./15_PRINCIPLES.md). They govern subsequent design and implementation decisions. Recording them does not imply implementation or verification.
+
 ## Current objective
 
 Establish a reliable, retrievable way to preserve working knowledge and project context before defining or implementing the PML system structure.
