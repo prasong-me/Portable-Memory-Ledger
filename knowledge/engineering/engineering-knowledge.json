@@ -1,0 +1,215 @@
+{
+  "document": {
+    "id": "engineering-knowledge-network-runtime-datacenter",
+    "title": "Engineering Knowledge — Network, Runtime & Data Center",
+    "version": "0.1.0",
+    "status": "working_capture",
+    "source_boundary": "Reconstructed from available conversation memory for windows 1–15; not verbatim source capture."
+  },
+  "source_windows": [
+    {
+      "window": 1,
+      "domain": "Continuous Runtime",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 2,
+      "domain": "Execution commands and processing stages",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 3,
+      "domain": "Distributed processing and delegation",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 4,
+      "domain": "Node lifecycle",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 5,
+      "domain": "Task continuity, correlation, idempotency, routing, recovery",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 6,
+      "domain": "Failure domains and continuity",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 7,
+      "domain": "State, memory, persistence, consistency",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 8,
+      "domain": "Scheduling, queues, routing, resource management",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 9,
+      "domain": null,
+      "status": "UNKNOWN",
+      "capture": "no_standalone_source_recovered"
+    },
+    {
+      "window": 10,
+      "domain": "Identity, trust, observability, governance",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 11,
+      "domain": "Network architecture",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 12,
+      "domain": "End-to-end data flow",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 13,
+      "domain": "Data center, backend, database, storage",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 14,
+      "domain": "Reliability, security, resource engineering",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    },
+    {
+      "window": 15,
+      "domain": "Independent engineering",
+      "status": "DECLARED",
+      "capture": "reconstructed_summary"
+    }
+  ],
+  "owner_knowledge": {
+    "runtime": [
+      "Task completion is distinct from runtime termination.",
+      "A node may receive work, process internal stages, delegate to peers, wait, resume, and route results.",
+      "Correlation identifiers connect related work; idempotency limits duplicate effects.",
+      "Durable queues and persistent state support interruption recovery.",
+      "Nodes have defined responsibilities but do not require a universal fixed number of internal stages."
+    ],
+    "distributed_systems": [
+      "Separate task state from execution state.",
+      "Define shared/local state, consistency, scheduling, routing, resource limits, and backpressure.",
+      "Design failure isolation, bounded retry, recovery, failover, and split-brain prevention.",
+      "Use identity, trust boundaries, observability, and audit evidence."
+    ],
+    "network": [
+      "Spine-Leaf topology",
+      "L2/L3 boundaries",
+      "BGP",
+      "EVPN/VXLAN and underlay/overlay",
+      "DNS, VPN, proxy, gateways, API/MCP gateways",
+      "Segmentation and Zero-Trust",
+      "Redundant paths and traffic engineering"
+    ],
+    "data_flow": {
+      "end_to_end": [
+        "Source",
+        "Ingress",
+        "Network/Routing/Security",
+        "Service/Runtime",
+        "Database/Storage",
+        "Replication",
+        "Consumer"
+      ],
+      "planes": [
+        "Data Path",
+        "Control Path",
+        "Management Path",
+        "Execution Path"
+      ]
+    },
+    "data_center": [
+      "Compute and runtime",
+      "Backend services and APIs",
+      "Relational and embedded databases",
+      "Distributed state and consistency",
+      "Storage, replication, backup, restore, failover",
+      "Raw → Validation → Processing → Staging → Verified/Vault"
+    ],
+    "independent_engineering": [
+      "Start from engineering objective and workload.",
+      "Design network, compute, runtime, backend, database, storage, integration, security, reliability, testing, and operation as related parts.",
+      "AI agents are processing nodes or tools, not the mandatory center of the architecture."
+    ]
+  },
+  "assistant_analysis": [
+    {
+      "id": "A-001",
+      "statement": "An engineering infrastructure graph is a useful organizing model: nodes represent infrastructure and processing components; edges represent connectivity, dependency, data flow, control, and trust.",
+      "status": "INFERRED"
+    },
+    {
+      "id": "A-002",
+      "statement": "Control, data, management, and execution planes are responsibility boundaries and do not necessarily require separate physical networks.",
+      "status": "INFERRED"
+    },
+    {
+      "id": "A-003",
+      "statement": "The node model can describe infrastructure components and AI workers without making AI the architecture center.",
+      "status": "INFERRED"
+    },
+    {
+      "id": "A-004",
+      "statement": "A practical design sequence should follow workload and engineering constraints rather than a fixed feature checklist.",
+      "status": "PROPOSED"
+    }
+  ],
+  "unknowns": [
+    "Verbatim source text for all 15 windows is not available in the current working context.",
+    "Window 9 has no standalone recoverable source.",
+    "Specific topology diagrams, IP plans, ASNs, VLAN/VNI allocations, routing policies, capacity figures, database schemas, endpoint contracts, and deployment manifests are not included.",
+    "This knowledge capture does not prove implementation, tests, deployment, production operation, or measured performance."
+  ],
+  "relationships": [
+    {
+      "from": "network",
+      "to": "runtime",
+      "type": "connectivity_and_failure_domain"
+    },
+    {
+      "from": "runtime",
+      "to": "backend",
+      "type": "execution_and_service_dependency"
+    },
+    {
+      "from": "backend",
+      "to": "database_storage",
+      "type": "controlled_data_access"
+    },
+    {
+      "from": "database_storage",
+      "to": "recovery",
+      "type": "consistency_replication_and_restore"
+    },
+    {
+      "from": "identity_security",
+      "to": "all_nodes",
+      "type": "trust_and_authorization"
+    },
+    {
+      "from": "observability",
+      "to": "all_nodes",
+      "type": "correlation_and_audit"
+    }
+  ]
+}
