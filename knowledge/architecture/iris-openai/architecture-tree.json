@@ -15,6 +15,48 @@
     "unverified": "Requires inspection or runtime evidence.",
     "proposed": "Recommended structure or contract not yet approved as authoritative runtime behavior."
   },
+  "identity_control": {
+    "name": "Hierarchical Alphabetic ID Generator",
+    "position": "Pre-root control; operates before any root or child node is registered. It is not a root node and is not counted as a tree layer.",
+    "status": "proposed",
+    "function": "Generate deterministic IDs from a node's tree depth and sibling order. Do not generate random, UUID, timestamp-based, or unnecessarily long identifiers.",
+    "rules": [
+      "Root level uses one uppercase English letter: A through Z.",
+      "Second level uses two uppercase letters: parent letter plus one sibling letter (for example AA, AB, AC; under root B use BA, BB).",
+      "Third level uses three uppercase letters: parent ID plus one sibling letter (for example AAA, AAB).",
+      "Use the next available alphabetic suffix for each sibling group.",
+      "Only after the 26 alphabetic suffixes in the same sibling group are exhausted, append a numeric overflow suffix to the depth-shaped alphabetic ID (for example A1, AA1, AAA1). Continue with the next number.",
+      "IDs must be unique within the complete knowledge tree and must not be reassigned to a different node.",
+      "Relationships reference node IDs; they do not create or alter node IDs.",
+      "The generator is a pre-root control and does not add a root, house, node, or data layer."
+    ],
+    "examples": {
+      "roots": [
+        "A",
+        "B",
+        "C"
+      ],
+      "second_level_under_A": [
+        "AA",
+        "AB",
+        "AC"
+      ],
+      "second_level_under_B": [
+        "BA",
+        "BB"
+      ],
+      "third_level_under_AA": [
+        "AAA",
+        "AAB",
+        "AAC"
+      ],
+      "overflow_examples": [
+        "A1",
+        "AA1",
+        "AAA1"
+      ]
+    }
+  },
   "roots": [
     {
       "id": "A",
@@ -688,47 +730,5 @@
     "Evidence and provenance must be retained; derived summaries are rebuildable projections.",
     "The architecture tree documents intended structure and must not overwrite authoritative runtime state.",
     "Node IDs follow the pre-root Hierarchical Alphabetic ID Generator convention; relationships reference these IDs and remain a separate graph."
-  ],
-  "identity_control": {
-    "name": "Hierarchical Alphabetic ID Generator",
-    "position": "Pre-root control; operates before any root or child node is registered. It is not a root node and is not counted as a tree layer.",
-    "status": "proposed",
-    "function": "Generate deterministic IDs from a node's tree depth and sibling order. Do not generate random, UUID, timestamp-based, or unnecessarily long identifiers.",
-    "rules": [
-      "Root level uses one uppercase English letter: A through Z.",
-      "Second level uses two uppercase letters: parent letter plus one sibling letter (for example AA, AB, AC; under root B use BA, BB).",
-      "Third level uses three uppercase letters: parent ID plus one sibling letter (for example AAA, AAB).",
-      "Use the next available alphabetic suffix for each sibling group.",
-      "Only after the 26 alphabetic suffixes in the same sibling group are exhausted, append a numeric overflow suffix to the depth-shaped alphabetic ID (for example A1, AA1, AAA1). Continue with the next number.",
-      "IDs must be unique within the complete knowledge tree and must not be reassigned to a different node.",
-      "Relationships reference node IDs; they do not create or alter node IDs.",
-      "The generator is a pre-root control and does not add a root, house, node, or data layer."
-    ],
-    "examples": {
-      "roots": [
-        "A",
-        "B",
-        "C"
-      ],
-      "second_level_under_A": [
-        "AA",
-        "AB",
-        "AC"
-      ],
-      "second_level_under_B": [
-        "BA",
-        "BB"
-      ],
-      "third_level_under_AA": [
-        "AAA",
-        "AAB",
-        "AAC"
-      ],
-      "overflow_examples": [
-        "A1",
-        "AA1",
-        "AAA1"
-      ]
-    }
-  }
+  ]
 }
