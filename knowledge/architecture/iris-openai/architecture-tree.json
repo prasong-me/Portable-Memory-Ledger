@@ -17,581 +17,581 @@
   },
   "roots": [
     {
-      "id": "01",
+      "id": "A",
       "key": "openai-host",
       "name": "OpenAI Host Layer",
       "owner": "OpenAI",
       "status": "specified",
       "children": [
         {
-          "id": "01.01",
+          "id": "AA",
           "name": "ChatGPT Host",
           "status": "specified"
         },
         {
-          "id": "01.02",
+          "id": "AB",
           "name": "Conversation and Model Interface",
           "status": "specified"
         },
         {
-          "id": "01.03",
+          "id": "AC",
           "name": "Built-in Tools and Multimodal Surface",
           "status": "specified"
         },
         {
-          "id": "01.04",
+          "id": "AD",
           "name": "App Discovery and Invocation",
           "status": "specified"
         },
         {
-          "id": "01.05",
+          "id": "AE",
           "name": "Host Authentication and Permissions",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "02",
+      "id": "B",
       "key": "chatgpt-app",
       "name": "ChatGPT App / Apps SDK Layer",
       "owner": "OpenAI + IRIS",
       "status": "specified",
       "children": [
         {
-          "id": "02.01",
+          "id": "BA",
           "name": "App Identity and Metadata",
           "status": "specified"
         },
         {
-          "id": "02.02",
+          "id": "BB",
           "name": "App UI and Widgets",
           "status": "specified"
         },
         {
-          "id": "02.03",
+          "id": "BC",
           "name": "Chat-to-App Interaction",
           "status": "specified"
         },
         {
-          "id": "02.04",
+          "id": "BD",
           "name": "App Backend Integration",
           "status": "specified"
         },
         {
-          "id": "02.05",
+          "id": "BE",
           "name": "App Lifecycle and Platform Configuration",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "03",
+      "id": "C",
       "key": "mcp",
       "name": "MCP Integration Layer",
       "owner": "IRIS",
       "status": "specified",
       "children": [
         {
-          "id": "03.01",
+          "id": "CA",
           "name": "MCP Server",
           "status": "unverified"
         },
         {
-          "id": "03.02",
+          "id": "CB",
           "name": "Tools",
           "status": "specified"
         },
         {
-          "id": "03.03",
+          "id": "CC",
           "name": "Resources",
           "status": "specified"
         },
         {
-          "id": "03.04",
+          "id": "CD",
           "name": "Prompts",
           "status": "specified"
         },
         {
-          "id": "03.05",
+          "id": "CE",
           "name": "Authentication and Scopes",
           "status": "unverified"
         },
         {
-          "id": "03.06",
+          "id": "CF",
           "name": "Transport and Protocol Lifecycle",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "04",
+      "id": "D",
       "key": "adapter",
       "name": "Adapter Layer",
       "owner": "IRIS integration boundary",
       "status": "proposed",
       "children": [
         {
-          "id": "04.01",
+          "id": "DA",
           "name": "Adapter Identity and Version",
           "status": "proposed"
         },
         {
-          "id": "04.02",
+          "id": "DB",
           "name": "Input Contract",
           "status": "proposed"
         },
         {
-          "id": "04.03",
+          "id": "DC",
           "name": "Output Contract",
           "status": "proposed"
         },
         {
-          "id": "04.04",
+          "id": "DD",
           "name": "Route and Runtime Binding",
           "status": "proposed"
         },
         {
-          "id": "04.05",
+          "id": "DE",
           "name": "Error and Status Mapping",
           "status": "proposed"
         },
         {
-          "id": "04.06",
+          "id": "DF",
           "name": "Compatibility Declaration",
           "status": "proposed"
         }
       ]
     },
     {
-      "id": "05",
+      "id": "E",
       "key": "packet",
       "name": "Packet Layer",
       "owner": "IRIS data contract",
       "status": "proposed",
       "children": [
         {
-          "id": "05.01",
+          "id": "EA",
           "name": "Packet Identity and Type",
           "status": "proposed"
         },
         {
-          "id": "05.02",
+          "id": "EB",
           "name": "Packet Version and Schema",
           "status": "proposed"
         },
         {
-          "id": "05.03",
+          "id": "EC",
           "name": "Header and Metadata",
           "status": "proposed"
         },
         {
-          "id": "05.04",
+          "id": "ED",
           "name": "Payload",
           "status": "proposed"
         },
         {
-          "id": "05.05",
+          "id": "EE",
           "name": "Validation Rules",
           "status": "proposed"
         },
         {
-          "id": "05.06",
+          "id": "EF",
           "name": "Evidence Reference and Delivery State",
           "status": "proposed"
         }
       ]
     },
     {
-      "id": "06",
+      "id": "F",
       "key": "api-gateway",
       "name": "IRIS API Gateway",
       "owner": "IRIS",
       "status": "unverified",
       "children": [
         {
-          "id": "06.01",
+          "id": "FA",
           "name": "API Routes",
           "status": "unverified"
         },
         {
-          "id": "06.02",
+          "id": "FB",
           "name": "Authentication and Authorization",
           "status": "unverified"
         },
         {
-          "id": "06.03",
+          "id": "FC",
           "name": "Request Validation",
           "status": "unverified"
         },
         {
-          "id": "06.04",
+          "id": "FD",
           "name": "Response Contract",
           "status": "unverified"
         },
         {
-          "id": "06.05",
+          "id": "FE",
           "name": "Runtime Dispatch",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "07",
+      "id": "G",
       "key": "core-runtime",
       "name": "iris-core-runtime",
       "owner": "IRIS",
       "status": "unverified",
       "children": [
         {
-          "id": "07.01",
+          "id": "GA",
           "name": "Runtime Entry and Lifecycle",
           "status": "unverified"
         },
         {
-          "id": "07.02",
+          "id": "GB",
           "name": "Execution Manager",
           "status": "unverified"
         },
         {
-          "id": "07.03",
+          "id": "GC",
           "name": "Runtime Registry",
           "status": "unverified"
         },
         {
-          "id": "07.04",
+          "id": "GD",
           "name": "Process and Job Handling",
           "status": "unverified"
         },
         {
-          "id": "07.05",
+          "id": "GE",
           "name": "Result Collection and Return",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "08",
+      "id": "H",
       "key": "language-runtimes",
       "name": "Language and Backend Runtime Providers",
       "owner": "Runtime infrastructure",
       "status": "unverified",
       "children": [
         {
-          "id": "08.01",
+          "id": "HA",
           "name": "Python Runtime",
           "status": "unverified",
           "children": [
             {
-              "id": "08.01.01",
+              "id": "HAA",
               "name": "Interpreter and Version",
               "status": "unverified"
             },
             {
-              "id": "08.01.02",
+              "id": "HAB",
               "name": "Dependency Environment",
               "status": "unverified"
             },
             {
-              "id": "08.01.03",
+              "id": "HAC",
               "name": "Script Executor and Isolation",
               "status": "unverified"
             }
           ]
         },
         {
-          "id": "08.02",
+          "id": "HB",
           "name": "Java Runtime",
           "status": "unverified",
           "children": [
             {
-              "id": "08.02.01",
+              "id": "HBA",
               "name": "JDK / JRE and JVM Version",
               "status": "unverified"
             },
             {
-              "id": "08.02.02",
+              "id": "HBB",
               "name": "Compiler and Build Tool",
               "status": "unverified"
             },
             {
-              "id": "08.02.03",
+              "id": "HBC",
               "name": "Dependency Environment and Isolation",
               "status": "unverified"
             }
           ]
         },
         {
-          "id": "08.03",
+          "id": "HC",
           "name": "Backend Server Runtime",
           "status": "unverified",
           "children": [
             {
-              "id": "08.03.01",
+              "id": "HCA",
               "name": "HTTP Server and API Handlers",
               "status": "unverified"
             },
             {
-              "id": "08.03.02",
+              "id": "HCB",
               "name": "Authentication and Data Access",
               "status": "unverified"
             },
             {
-              "id": "08.03.03",
+              "id": "HCC",
               "name": "Background Jobs and Realtime",
               "status": "unverified"
             },
             {
-              "id": "08.03.04",
+              "id": "HCD",
               "name": "Deployment Environment",
               "status": "unverified"
             }
           ]
         },
         {
-          "id": "08.04",
+          "id": "HD",
           "name": "Runtime Manager and Selection",
           "status": "proposed"
         }
       ]
     },
     {
-      "id": "09",
+      "id": "I",
       "key": "loop-controller",
       "name": "LoopController",
       "owner": "IRIS",
       "status": "unverified",
       "children": [
         {
-          "id": "09.01",
+          "id": "IA",
           "name": "Loop State",
           "status": "unverified"
         },
         {
-          "id": "09.02",
+          "id": "IB",
           "name": "Route Selection",
           "status": "unverified"
         },
         {
-          "id": "09.03",
+          "id": "IC",
           "name": "Target Dispatch",
           "status": "unverified"
         },
         {
-          "id": "09.04",
+          "id": "ID",
           "name": "Return Route",
           "status": "unverified"
         },
         {
-          "id": "09.05",
+          "id": "IE",
           "name": "Cycle Control",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "10",
+      "id": "J",
       "key": "node-registry",
       "name": "Node Registry",
       "owner": "IRIS",
       "status": "unverified",
       "children": [
         {
-          "id": "10.01",
+          "id": "JA",
           "name": "Node Identity",
           "status": "unverified"
         },
         {
-          "id": "10.02",
+          "id": "JB",
           "name": "Node Route / Address",
           "status": "unverified"
         },
         {
-          "id": "10.03",
+          "id": "JC",
           "name": "Node Capability Binding",
           "status": "unverified"
         },
         {
-          "id": "10.04",
+          "id": "JD",
           "name": "Node Version and Availability",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "11",
+      "id": "K",
       "key": "capability-registry",
       "name": "Capability Registry",
       "owner": "IRIS",
       "status": "unverified",
       "children": [
         {
-          "id": "11.01",
+          "id": "KA",
           "name": "Capability Identity",
           "status": "unverified"
         },
         {
-          "id": "11.02",
+          "id": "KB",
           "name": "Input / Output Schema",
           "status": "unverified"
         },
         {
-          "id": "11.03",
+          "id": "KC",
           "name": "Permission Requirements",
           "status": "unverified"
         },
         {
-          "id": "11.04",
+          "id": "KD",
           "name": "Execution Binding",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "12",
+      "id": "L",
       "key": "remote-device-gateway",
       "name": "Remote Device Gateway",
       "owner": "IRIS + device owner",
       "status": "unverified",
       "children": [
         {
-          "id": "12.01",
+          "id": "LA",
           "name": "Device Identity and Registration",
           "status": "unverified"
         },
         {
-          "id": "12.02",
+          "id": "LB",
           "name": "Device-side Agent",
           "status": "unverified"
         },
         {
-          "id": "12.03",
+          "id": "LC",
           "name": "HTTPS / WebSocket / MQTT",
           "status": "unverified"
         },
         {
-          "id": "12.04",
+          "id": "LD",
           "name": "Webhook and Secure Tunnel",
           "status": "unverified"
         },
         {
-          "id": "12.05",
+          "id": "LE",
           "name": "Device Execution Evidence",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "13",
+      "id": "M",
       "key": "evidence-storage",
       "name": "Evidence and Storage Layer",
       "owner": "IRIS data owner",
       "status": "unverified",
       "children": [
         {
-          "id": "13.01",
+          "id": "MA",
           "name": "Evidence Records",
           "status": "proposed"
         },
         {
-          "id": "13.02",
+          "id": "MB",
           "name": "Execution Logs",
           "status": "proposed"
         },
         {
-          "id": "13.03",
+          "id": "MC",
           "name": "Version and Provenance Records",
           "status": "proposed"
         },
         {
-          "id": "13.04",
+          "id": "MD",
           "name": "Audit Trail",
           "status": "proposed"
         },
         {
-          "id": "13.05",
+          "id": "ME",
           "name": "Supabase Integration",
           "status": "unverified"
         }
       ]
     },
     {
-      "id": "14",
+      "id": "N",
       "key": "web-console",
       "name": "IRIS Web Console",
       "owner": "IRIS",
       "status": "specified",
       "children": [
         {
-          "id": "14.01",
+          "id": "NA",
           "name": "Architecture Tree and Navigation",
           "status": "specified"
         },
         {
-          "id": "14.02",
+          "id": "NB",
           "name": "Command Console",
           "status": "specified"
         },
         {
-          "id": "14.03",
+          "id": "NC",
           "name": "Node and Capability Inspector",
           "status": "specified"
         },
         {
-          "id": "14.04",
+          "id": "ND",
           "name": "Adapter and Packet Inspector",
           "status": "proposed"
         },
         {
-          "id": "14.05",
+          "id": "NE",
           "name": "Runtime Inspector",
           "status": "proposed"
         },
         {
-          "id": "14.06",
+          "id": "NF",
           "name": "Evidence Viewer",
           "status": "specified"
         },
         {
-          "id": "14.07",
+          "id": "NG",
           "name": "Responsive Presentation",
           "status": "proposed"
         }
       ]
     },
     {
-      "id": "15",
+      "id": "O",
       "key": "extension-builder",
       "name": "Extension Builder",
       "owner": "IRIS project",
       "status": "observed",
       "children": [
         {
-          "id": "15.01",
+          "id": "OA",
           "name": "Architecture JSON Source",
           "status": "observed"
         },
         {
-          "id": "15.02",
+          "id": "OB",
           "name": "Tree View and Search UI",
           "status": "observed"
         },
         {
-          "id": "15.03",
+          "id": "OC",
           "name": "App / MCP Metadata Editor",
           "status": "observed"
         },
         {
-          "id": "15.04",
+          "id": "OD",
           "name": "JSON Export",
           "status": "observed"
         },
         {
-          "id": "15.05",
+          "id": "OE",
           "name": "Adapter / Packet Contract Builder",
           "status": "proposed"
         },
         {
-          "id": "15.06",
+          "id": "OF",
           "name": "Runtime Registry Editor",
           "status": "proposed"
         }
@@ -600,83 +600,83 @@
   ],
   "relationships": [
     {
-      "from": "01",
-      "to": "02",
+      "from": "A",
+      "to": "B",
       "type": "hosts"
     },
     {
-      "from": "02",
-      "to": "03",
+      "from": "B",
+      "to": "C",
       "type": "invokes"
     },
     {
-      "from": "03",
-      "to": "06",
+      "from": "C",
+      "to": "F",
       "type": "requests"
     },
     {
-      "from": "06",
-      "to": "04",
+      "from": "F",
+      "to": "D",
       "type": "adapts"
     },
     {
-      "from": "04",
-      "to": "05",
+      "from": "D",
+      "to": "E",
       "type": "encodes"
     },
     {
-      "from": "05",
-      "to": "09",
+      "from": "E",
+      "to": "I",
       "type": "dispatches-to"
     },
     {
-      "from": "09",
-      "to": "10",
+      "from": "I",
+      "to": "J",
       "type": "selects-node"
     },
     {
-      "from": "10",
-      "to": "11",
+      "from": "J",
+      "to": "K",
       "type": "resolves-capability"
     },
     {
-      "from": "09",
-      "to": "07",
+      "from": "I",
+      "to": "G",
       "type": "dispatches-execution"
     },
     {
-      "from": "07",
-      "to": "08",
+      "from": "G",
+      "to": "H",
       "type": "selects-runtime-provider"
     },
     {
-      "from": "07",
-      "to": "12",
+      "from": "G",
+      "to": "L",
       "type": "may-dispatch-device-work"
     },
     {
-      "from": "07",
-      "to": "13",
+      "from": "G",
+      "to": "M",
       "type": "writes-execution-evidence"
     },
     {
-      "from": "13",
-      "to": "04",
+      "from": "M",
+      "to": "D",
       "type": "provides-result-reference"
     },
     {
-      "from": "04",
-      "to": "03",
+      "from": "D",
+      "to": "C",
       "type": "returns-result"
     },
     {
-      "from": "14",
-      "to": "13",
+      "from": "N",
+      "to": "M",
       "type": "reads-evidence"
     },
     {
-      "from": "15",
-      "to": "01",
+      "from": "O",
+      "to": "A",
       "type": "documents-architecture"
     }
   ],
@@ -686,6 +686,49 @@
     "A successful request or dispatch is not proof of successful execution.",
     "A runtime provider is not considered available until its version and execution are verified.",
     "Evidence and provenance must be retained; derived summaries are rebuildable projections.",
-    "The architecture tree documents intended structure and must not overwrite authoritative runtime state."
-  ]
+    "The architecture tree documents intended structure and must not overwrite authoritative runtime state.",
+    "Node IDs follow the pre-root Hierarchical Alphabetic ID Generator convention; relationships reference these IDs and remain a separate graph."
+  ],
+  "identity_control": {
+    "name": "Hierarchical Alphabetic ID Generator",
+    "position": "Pre-root control; operates before any root or child node is registered. It is not a root node and is not counted as a tree layer.",
+    "status": "proposed",
+    "function": "Generate deterministic IDs from a node's tree depth and sibling order. Do not generate random, UUID, timestamp-based, or unnecessarily long identifiers.",
+    "rules": [
+      "Root level uses one uppercase English letter: A through Z.",
+      "Second level uses two uppercase letters: parent letter plus one sibling letter (for example AA, AB, AC; under root B use BA, BB).",
+      "Third level uses three uppercase letters: parent ID plus one sibling letter (for example AAA, AAB).",
+      "Use the next available alphabetic suffix for each sibling group.",
+      "Only after the 26 alphabetic suffixes in the same sibling group are exhausted, append a numeric overflow suffix to the depth-shaped alphabetic ID (for example A1, AA1, AAA1). Continue with the next number.",
+      "IDs must be unique within the complete knowledge tree and must not be reassigned to a different node.",
+      "Relationships reference node IDs; they do not create or alter node IDs.",
+      "The generator is a pre-root control and does not add a root, house, node, or data layer."
+    ],
+    "examples": {
+      "roots": [
+        "A",
+        "B",
+        "C"
+      ],
+      "second_level_under_A": [
+        "AA",
+        "AB",
+        "AC"
+      ],
+      "second_level_under_B": [
+        "BA",
+        "BB"
+      ],
+      "third_level_under_AA": [
+        "AAA",
+        "AAB",
+        "AAC"
+      ],
+      "overflow_examples": [
+        "A1",
+        "AA1",
+        "AAA1"
+      ]
+    }
+  }
 }
