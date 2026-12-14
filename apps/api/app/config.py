@@ -4,7 +4,7 @@ class Settings(BaseSettings):
     app_name: str = "IRIS Knowledge API"
     environment: str = "development"
     database_url: str = "postgresql+psycopg://iris:change-me@localhost:5432/iris_knowledge"
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = "http://localhost:5173,http://localhost:8080"
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property
