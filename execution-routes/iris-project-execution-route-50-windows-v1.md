@@ -370,3 +370,34 @@ If any condition is missing, status must be BLOCKED, INCONCLUSIVE, or WORK IN PR
 - Continue the 50-window route as one cumulative execution history.
 - A window's actual work output must be shown in the relevant window before advancing the acceptance cursor.
 - Where the required Cloudflare/account/runtime capability is unavailable, record the exact blocker and continue with independent, in-scope work that does not misrepresent the blocked result.
+
+
+## 11. Window 01 execution restart — live workbench deployed (2026-12-15)
+
+This is an additive execution record. All preceding sections, files, and commits remain retained.
+
+### Actual runtime deliverable
+- Workbench: https://iris-50-window-workbench-zv1mcx.v2.appdeploy.ai/
+- App ID: `iris-50-window-workbench-zv1mcx`
+- Deployment status observed: `ready`
+- Snapshot version: `1797284651896`
+- Backend health endpoint: https://api-v2.appdeploy.ai/app/iris-50-window-workbench-zv1mcx/api/health
+- Observed health response: `{"status":"ok","service":"iris-50-window-workbench"}`
+- Browser inspection observed the deployed page title, all 50 distinct window entries, W01 execution panel, append-work form, history panel, and acceptance gate.
+- AppDeploy QA snapshot: frontend_errors=[], network_errors=[], backend_errors=[].
+
+### Actual capability delivered
+- React/Vite user-visible 50-window execution board.
+- Backend API for window inventory, append-only work records, and evidence-based acceptance.
+- Persistent AppDeploy database-backed work and window records.
+- Window completion is gated on a recorded result and verification evidence.
+- UI labels document-only outputs as insufficient for completion.
+
+### Current acceptance status
+- Window 01: WORK IN PROGRESS — runtime deployed and frontend/backend health verified, but the evidence entry has not yet been appended through the visible UI form; therefore not accepted.
+- Windows 02–50: NOT STARTED under the live-work acceptance gate.
+- Accepted windows: 0/50.
+
+### External interaction blocker
+The browser automation wallet returned insufficient funds before a browser session started. No form submission was attempted and no work-log entry is claimed. The deployed UI remains available for the next execution action.
+
