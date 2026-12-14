@@ -18,3 +18,5 @@ The tree is a structured interpretation of the supplied architecture, not a repl
 ## Change history
 
 - 2026-12-15: Initial knowledge-tree package prepared on an isolated branch. Commit and read-back details are recorded in the handoff, not asserted here until verified.
+
+- 2026-12-15: Added the owner's hierarchical alphabetic ID instruction as a pre-root ID Generator convention. Updated all 103 node IDs in the knowledge tree, preserved separate relationship edges, and documented the numeric overflow rule. Runtime adoption remains unverified.
