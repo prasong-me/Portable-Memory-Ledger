@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pml.invalid/schemas/iris-packet-contract-1.0.0.json",
+  "title": "IRIS Packet Contract",
+  "description": "Proposed schema for a versioned packet envelope. Replace the reserved example identifier with a governed schema URI before publishing externally.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packet_id",
+    "packet_type",
+    "packet_version",
+    "header",
+    "payload",
+    "validation"
+  ],
+  "properties": {
+    "packet_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packet_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packet_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$"
+    },
+    "header": {
+      "type": "object",
+      "required": [
+        "created_at",
+        "correlation_id"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "payload": {
+      "type": [
+        "object",
+        "array",
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "schema_valid"
+      ],
+      "properties": {
+        "schema_valid": {
+          "type": "boolean"
+        },
+        "validator_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "delivery_state": {
+      "enum": [
+        "created",
+        "validated",
+        "queued",
+        "dispatched",
+        "accepted",
+        "completed",
+        "failed",
+        "cancelled",
+        "unknown"
+      ]
+    }
+  }
+}
