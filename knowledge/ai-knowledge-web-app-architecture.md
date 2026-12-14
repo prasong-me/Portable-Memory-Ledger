@@ -286,3 +286,138 @@ Scale workers, disaster recovery, privacy workflows, red-team tests, observabili
 - Linked this document to the separate AI research catalog.
 - Explicitly separated RAG from parameter-changing model training.
 - No application code, schema migration, deployment, model training or live integration was executed.
+
+
+## 15. Backend and External Integration Architecture (expanded)
+
+This section makes the backend and external-service boundary explicit. These are separate architectural capabilities, not one combined service.
+
+### 15.1 Backend capability map
+
+| Capability | Responsibility | Owns | Must not own |
+|---|---|---|---|
+| API Gateway / FastAPI | HTTP entry point, schema validation, routing, request IDs | API contracts and request lifecycle | Domain persistence rules or provider secrets in client |
+| Identity & Access | Authentication, roles, tenant and document permissions | Identity mapping and authorization decisions | Model-generated access decisions |
+| Knowledge Domain | Sources, documents, claims, tags, evidence and versions | Canonical knowledge records | Embedding/vector index as canonical truth |
+| Ingestion Orchestrator | Accept jobs, enqueue, retry, idempotency and status | Job lifecycle | Long-running parsing inside HTTP requests |
+| Parsing/OCR Workers | Extract text, structure, tables and page locators | Extraction artifacts and parser metadata | Trust approval or publishing policy |
+| Indexing Worker | Chunk, embed and build search indexes | Derived chunk/embedding/index versions | Canonical source ownership |
+| Retrieval Service | ACL-filtered lexical/vector/hybrid search and reranking | Retrieval plan and evidence set | User identity or bypassing ACL checks |
+| Generation Service | Compose context, call model adapter, validate citations | Generation request and response contract | Direct unreviewed writes to trusted knowledge |
+| Dataset Service | Approved training/evaluation examples and snapshots | Dataset lineage, splits and rights metadata | RAG index lifecycle |
+| Training Orchestrator | Submit isolated training jobs and capture runs | Training lifecycle and checkpoints metadata | API request worker execution |
+| Evaluation Service | Run retrieval/model regression and human review | Test cases, metrics and acceptance gates | Self-certifying model quality |
+| Audit/Observability | Audit events, traces, metrics and logs | Operational evidence and retention | Sensitive prompt/content collection without policy |
+
+Each row is an independently testable capability. Deployments may colocate several modules initially, but code ownership, interfaces, permissions and lifecycle boundaries remain explicit.
+
+### 15.2 Backend request and job lifecycle
+
+Synchronous request:
+1. Receive HTTP request and assign request/correlation ID.
+2. Authenticate caller; resolve tenant and scopes.
+3. Validate request schema and enforce rate/body limits.
+4. Authorize action and resource access.
+5. Execute bounded domain operation or create a job.
+6. Persist state transactionally; use an outbox or equivalent reliable dispatch pattern where DB-to-queue consistency matters.
+7. Return typed response with resource/job ID.
+8. Emit audit event and telemetry without leaking secrets or unnecessary content.
+
+Asynchronous job:
+1. API creates durable job record and idempotency key.
+2. Dispatcher publishes job reference to queue.
+3. Worker claims job with lease/visibility timeout.
+4. Worker validates permissions and input version again.
+5. Execute one bounded stage; persist checkpoint/progress.
+6. Retry transient errors with bounded exponential backoff and jitter.
+7. Route poison/permanent failures to dead-letter handling.
+8. Make every stage idempotent; avoid duplicate documents, chunks, embeddings or training runs.
+9. Expose status, cancellation policy and safe retry controls.
+10. Record provenance and audit trail for every state transition.
+
+### 15.3 External services and adapter boundaries
+
+| External capability | Example provider/system | Adapter contract | Data crossing boundary | Key controls |
+|---|---|---|---|---|
+| Hosted LLM inference | OpenAI and other model APIs | generate(), stream(), structured_output() | Prompt/context and response | Secret manager, data policy, timeout, budget, redaction |
+| Embeddings | OpenAI or local embedding model | embed(texts, model_version, dimensions) | Text and vectors | Model/version pinning, dimensions, residency, re-embedding |
+| Reranking | Hosted or self-hosted reranker | rerank(query, candidates) | Query and candidate snippets | ACL filtering before call, payload minimization |
+| MCP tools | Authorized remote MCP servers | discover/call with explicit tool schema | Tool-specific inputs/results | Allowlist, per-tool scopes, confirmation for consequential actions |
+| Source connectors | GitHub, websites, cloud drives, internal repositories | fetch/list/change events | URLs, files, metadata | OAuth scopes, SSRF defense, source ACL, rate limits |
+| Object storage | S3-compatible or managed object store | put/get/delete/version | Original files and artifacts | Private buckets, encryption, signed URLs, lifecycle policies |
+| Relational/vector storage | PostgreSQL/pgvector or managed database | repository/query interfaces | Metadata, content refs, vectors | Network isolation, migrations, backups, tenant filters |
+| Queue/worker platform | Redis/RabbitMQ/cloud queue | enqueue/ack/retry | Job IDs and minimal payload | Authenticated broker, DLQ, retention, idempotency |
+| OCR/document parsing | Local parser or external OCR API | extract(file_ref, options) | Documents/pages | Malware scanning, sandboxing, retention and privacy |
+| Telemetry | OpenTelemetry-compatible backend | export traces/metrics/logs | Operational metadata | PII scrubbing, sampling, access controls |
+| Experiment/model registry | MLflow or equivalent | log_run/register_model | Configs, metrics, artifacts | Artifact ACL, immutable lineage, model license |
+| Deployment platform | Container host / cloud runtime | deploy/health/rollback | Build artifacts and config | CI identity, signed artifacts, secret isolation |
+
+An adapter translates provider-specific behavior into an internal contract. It must not become the canonical owner of knowledge or redefine IRIS core responsibilities.
+
+### 15.4 External integration lifecycle
+
+1. Register an integration with a stable integration ID and one capability per adapter.
+2. Define input/output schema, auth method, scopes, data classification and timeout.
+3. Store credentials in a secret manager; never in frontend bundles, repository files or ordinary database rows.
+4. Validate provider endpoint, TLS, allowed hostnames and redirect behavior.
+5. Apply least-privilege scopes, quotas, rate limits, circuit breakers and bounded retries.
+6. Normalize provider errors into stable internal error categories while retaining redacted diagnostics.
+7. Version adapter contract and provider API version independently.
+8. Run contract tests, failure tests and permission tests before enabling.
+9. Emit integration health and usage metrics.
+10. Support disable/rotate/rollback without deleting canonical knowledge.
+
+### 15.5 Security boundary rules
+
+- Retrieved documents, web pages, tool outputs and external connector payloads are untrusted data.
+- The model cannot grant itself permissions; backend authorization is authoritative.
+- Apply document and tenant ACL filters before sending snippets to any model or reranker.
+- Treat remote MCP/tool calls as privileged operations: explicit allowlist, narrow scopes, validation, audit, and human confirmation for high-impact actions.
+- Protect URL ingestion against SSRF, private-network access, DNS rebinding and unsafe redirects.
+- Never log API keys, bearer tokens, raw credentials or full sensitive document content by default.
+- External provider outage must not corrupt canonical records; queue and retry only safe idempotent work.
+- Provider substitution requires evaluation and compatibility testing; matching API shape does not guarantee matching model behavior.
+
+### 15.6 Minimum backend and external integration tests
+
+- API schema and authorization tests for every route.
+- Cross-tenant and document-level ACL negative tests.
+- Queue duplicate delivery, worker crash, retry, timeout and dead-letter tests.
+- Ingestion replay/idempotency and content checksum tests.
+- Provider contract tests with mocked and sandbox environments.
+- Secret redaction and log inspection tests.
+- SSRF and malicious document/parser tests.
+- Rate-limit, quota exhaustion and circuit-breaker tests.
+- External provider outage and recovery tests.
+- Migration, backup restore and data consistency tests.
+- RAG citation/permission regression tests after any adapter or provider change.
+
+### 15.7 Additional sources for backend and external integration
+
+- FastAPI Bigger Applications: https://fastapi.tiangolo.com/tutorial/bigger-applications/ — official modular routing guidance.
+- FastAPI Dependencies: https://fastapi.tiangolo.com/tutorial/dependencies/ — dependency injection and reusable request-scoped behavior.
+- FastAPI Background Tasks: https://fastapi.tiangolo.com/tutorial/background-tasks/ — small in-process tasks; use a separate worker/queue for heavier distributed work.
+- FastAPI Deployment Concepts: https://fastapi.tiangolo.com/deployment/concepts/ — production process and deployment concerns.
+- OpenAI Tools: https://developers.openai.com/api/docs/guides/tools — built-in tools, function calling and MCP.
+- OpenAI API reference: https://developers.openai.com/api/reference/ — endpoint and schema reference; pin the exact API contract used.
+- Model Context Protocol specification: https://modelcontextprotocol.io/specification/ — protocol specification; pin protocol revision and review security guidance.
+- OWASP SSRF Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html — URL fetcher and connector threat controls.
+- OpenTelemetry concepts: https://opentelemetry.io/docs/concepts/ — traces, metrics, logs and context propagation.
+
+### 15.8 Implementation sequencing for backend and external services
+
+1. Implement FastAPI modular monolith and PostgreSQL repositories before splitting services.
+2. Add auth/authorization and audit trail before external ingestion or model calls.
+3. Add object storage and asynchronous job queue before OCR/large file processing.
+4. Add parser and indexing workers behind stable job contracts.
+5. Add provider-neutral LLM and embedding interfaces; implement one provider adapter at a time.
+6. Add MCP and source connectors only with scoped credentials and integration tests.
+7. Add telemetry, quotas, retries, circuit breakers and runbooks before production scale.
+8. Split services or add orchestration only when measured load, isolation or ownership requirements justify it.
+
+### 15.9 Change log — backend/external expansion (2026-12-15)
+- Added independent backend capability map and synchronous/asynchronous lifecycles.
+- Added external provider inventory and adapter contracts.
+- Added integration security boundary, operational controls and test matrix.
+- Clarified that modules may initially deploy together without merging their capability identities.
+- No backend code, external credentials, live connectors or deployments were created by this documentation update.
