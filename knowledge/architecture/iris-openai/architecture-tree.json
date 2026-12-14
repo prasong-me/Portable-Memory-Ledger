@@ -1,0 +1,691 @@
+{
+  "schema_version": "1.0.0",
+  "title": "IRIS × OpenAI Architecture Knowledge Tree",
+  "purpose": "Portable, versioned knowledge structure for the IRIS × OpenAI extension architecture. This describes intended boundaries and relationships; it is not proof that every component is implemented.",
+  "provenance": {
+    "source": "User-provided IRIS × OpenAI architecture and architecture analysis in the active project conversation",
+    "recorded_on": "2026-12-15",
+    "repository": "prasong-me/Portable-Memory-Ledger",
+    "branch": "docs/iris-architecture-knowledge-tree",
+    "evidence_policy": "Distinguish observed repository facts from proposed architecture and unverified runtime availability."
+  },
+  "status_legend": {
+    "observed": "Directly verified from repository or tool read-back.",
+    "specified": "Defined in architecture knowledge; implementation not implied.",
+    "unverified": "Requires inspection or runtime evidence.",
+    "proposed": "Recommended structure or contract not yet approved as authoritative runtime behavior."
+  },
+  "roots": [
+    {
+      "id": "01",
+      "key": "openai-host",
+      "name": "OpenAI Host Layer",
+      "owner": "OpenAI",
+      "status": "specified",
+      "children": [
+        {
+          "id": "01.01",
+          "name": "ChatGPT Host",
+          "status": "specified"
+        },
+        {
+          "id": "01.02",
+          "name": "Conversation and Model Interface",
+          "status": "specified"
+        },
+        {
+          "id": "01.03",
+          "name": "Built-in Tools and Multimodal Surface",
+          "status": "specified"
+        },
+        {
+          "id": "01.04",
+          "name": "App Discovery and Invocation",
+          "status": "specified"
+        },
+        {
+          "id": "01.05",
+          "name": "Host Authentication and Permissions",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "key": "chatgpt-app",
+      "name": "ChatGPT App / Apps SDK Layer",
+      "owner": "OpenAI + IRIS",
+      "status": "specified",
+      "children": [
+        {
+          "id": "02.01",
+          "name": "App Identity and Metadata",
+          "status": "specified"
+        },
+        {
+          "id": "02.02",
+          "name": "App UI and Widgets",
+          "status": "specified"
+        },
+        {
+          "id": "02.03",
+          "name": "Chat-to-App Interaction",
+          "status": "specified"
+        },
+        {
+          "id": "02.04",
+          "name": "App Backend Integration",
+          "status": "specified"
+        },
+        {
+          "id": "02.05",
+          "name": "App Lifecycle and Platform Configuration",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "key": "mcp",
+      "name": "MCP Integration Layer",
+      "owner": "IRIS",
+      "status": "specified",
+      "children": [
+        {
+          "id": "03.01",
+          "name": "MCP Server",
+          "status": "unverified"
+        },
+        {
+          "id": "03.02",
+          "name": "Tools",
+          "status": "specified"
+        },
+        {
+          "id": "03.03",
+          "name": "Resources",
+          "status": "specified"
+        },
+        {
+          "id": "03.04",
+          "name": "Prompts",
+          "status": "specified"
+        },
+        {
+          "id": "03.05",
+          "name": "Authentication and Scopes",
+          "status": "unverified"
+        },
+        {
+          "id": "03.06",
+          "name": "Transport and Protocol Lifecycle",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "key": "adapter",
+      "name": "Adapter Layer",
+      "owner": "IRIS integration boundary",
+      "status": "proposed",
+      "children": [
+        {
+          "id": "04.01",
+          "name": "Adapter Identity and Version",
+          "status": "proposed"
+        },
+        {
+          "id": "04.02",
+          "name": "Input Contract",
+          "status": "proposed"
+        },
+        {
+          "id": "04.03",
+          "name": "Output Contract",
+          "status": "proposed"
+        },
+        {
+          "id": "04.04",
+          "name": "Route and Runtime Binding",
+          "status": "proposed"
+        },
+        {
+          "id": "04.05",
+          "name": "Error and Status Mapping",
+          "status": "proposed"
+        },
+        {
+          "id": "04.06",
+          "name": "Compatibility Declaration",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "key": "packet",
+      "name": "Packet Layer",
+      "owner": "IRIS data contract",
+      "status": "proposed",
+      "children": [
+        {
+          "id": "05.01",
+          "name": "Packet Identity and Type",
+          "status": "proposed"
+        },
+        {
+          "id": "05.02",
+          "name": "Packet Version and Schema",
+          "status": "proposed"
+        },
+        {
+          "id": "05.03",
+          "name": "Header and Metadata",
+          "status": "proposed"
+        },
+        {
+          "id": "05.04",
+          "name": "Payload",
+          "status": "proposed"
+        },
+        {
+          "id": "05.05",
+          "name": "Validation Rules",
+          "status": "proposed"
+        },
+        {
+          "id": "05.06",
+          "name": "Evidence Reference and Delivery State",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "key": "api-gateway",
+      "name": "IRIS API Gateway",
+      "owner": "IRIS",
+      "status": "unverified",
+      "children": [
+        {
+          "id": "06.01",
+          "name": "API Routes",
+          "status": "unverified"
+        },
+        {
+          "id": "06.02",
+          "name": "Authentication and Authorization",
+          "status": "unverified"
+        },
+        {
+          "id": "06.03",
+          "name": "Request Validation",
+          "status": "unverified"
+        },
+        {
+          "id": "06.04",
+          "name": "Response Contract",
+          "status": "unverified"
+        },
+        {
+          "id": "06.05",
+          "name": "Runtime Dispatch",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "key": "core-runtime",
+      "name": "iris-core-runtime",
+      "owner": "IRIS",
+      "status": "unverified",
+      "children": [
+        {
+          "id": "07.01",
+          "name": "Runtime Entry and Lifecycle",
+          "status": "unverified"
+        },
+        {
+          "id": "07.02",
+          "name": "Execution Manager",
+          "status": "unverified"
+        },
+        {
+          "id": "07.03",
+          "name": "Runtime Registry",
+          "status": "unverified"
+        },
+        {
+          "id": "07.04",
+          "name": "Process and Job Handling",
+          "status": "unverified"
+        },
+        {
+          "id": "07.05",
+          "name": "Result Collection and Return",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "key": "language-runtimes",
+      "name": "Language and Backend Runtime Providers",
+      "owner": "Runtime infrastructure",
+      "status": "unverified",
+      "children": [
+        {
+          "id": "08.01",
+          "name": "Python Runtime",
+          "status": "unverified",
+          "children": [
+            {
+              "id": "08.01.01",
+              "name": "Interpreter and Version",
+              "status": "unverified"
+            },
+            {
+              "id": "08.01.02",
+              "name": "Dependency Environment",
+              "status": "unverified"
+            },
+            {
+              "id": "08.01.03",
+              "name": "Script Executor and Isolation",
+              "status": "unverified"
+            }
+          ]
+        },
+        {
+          "id": "08.02",
+          "name": "Java Runtime",
+          "status": "unverified",
+          "children": [
+            {
+              "id": "08.02.01",
+              "name": "JDK / JRE and JVM Version",
+              "status": "unverified"
+            },
+            {
+              "id": "08.02.02",
+              "name": "Compiler and Build Tool",
+              "status": "unverified"
+            },
+            {
+              "id": "08.02.03",
+              "name": "Dependency Environment and Isolation",
+              "status": "unverified"
+            }
+          ]
+        },
+        {
+          "id": "08.03",
+          "name": "Backend Server Runtime",
+          "status": "unverified",
+          "children": [
+            {
+              "id": "08.03.01",
+              "name": "HTTP Server and API Handlers",
+              "status": "unverified"
+            },
+            {
+              "id": "08.03.02",
+              "name": "Authentication and Data Access",
+              "status": "unverified"
+            },
+            {
+              "id": "08.03.03",
+              "name": "Background Jobs and Realtime",
+              "status": "unverified"
+            },
+            {
+              "id": "08.03.04",
+              "name": "Deployment Environment",
+              "status": "unverified"
+            }
+          ]
+        },
+        {
+          "id": "08.04",
+          "name": "Runtime Manager and Selection",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "key": "loop-controller",
+      "name": "LoopController",
+      "owner": "IRIS",
+      "status": "unverified",
+      "children": [
+        {
+          "id": "09.01",
+          "name": "Loop State",
+          "status": "unverified"
+        },
+        {
+          "id": "09.02",
+          "name": "Route Selection",
+          "status": "unverified"
+        },
+        {
+          "id": "09.03",
+          "name": "Target Dispatch",
+          "status": "unverified"
+        },
+        {
+          "id": "09.04",
+          "name": "Return Route",
+          "status": "unverified"
+        },
+        {
+          "id": "09.05",
+          "name": "Cycle Control",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "key": "node-registry",
+      "name": "Node Registry",
+      "owner": "IRIS",
+      "status": "unverified",
+      "children": [
+        {
+          "id": "10.01",
+          "name": "Node Identity",
+          "status": "unverified"
+        },
+        {
+          "id": "10.02",
+          "name": "Node Route / Address",
+          "status": "unverified"
+        },
+        {
+          "id": "10.03",
+          "name": "Node Capability Binding",
+          "status": "unverified"
+        },
+        {
+          "id": "10.04",
+          "name": "Node Version and Availability",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "key": "capability-registry",
+      "name": "Capability Registry",
+      "owner": "IRIS",
+      "status": "unverified",
+      "children": [
+        {
+          "id": "11.01",
+          "name": "Capability Identity",
+          "status": "unverified"
+        },
+        {
+          "id": "11.02",
+          "name": "Input / Output Schema",
+          "status": "unverified"
+        },
+        {
+          "id": "11.03",
+          "name": "Permission Requirements",
+          "status": "unverified"
+        },
+        {
+          "id": "11.04",
+          "name": "Execution Binding",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "key": "remote-device-gateway",
+      "name": "Remote Device Gateway",
+      "owner": "IRIS + device owner",
+      "status": "unverified",
+      "children": [
+        {
+          "id": "12.01",
+          "name": "Device Identity and Registration",
+          "status": "unverified"
+        },
+        {
+          "id": "12.02",
+          "name": "Device-side Agent",
+          "status": "unverified"
+        },
+        {
+          "id": "12.03",
+          "name": "HTTPS / WebSocket / MQTT",
+          "status": "unverified"
+        },
+        {
+          "id": "12.04",
+          "name": "Webhook and Secure Tunnel",
+          "status": "unverified"
+        },
+        {
+          "id": "12.05",
+          "name": "Device Execution Evidence",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "key": "evidence-storage",
+      "name": "Evidence and Storage Layer",
+      "owner": "IRIS data owner",
+      "status": "unverified",
+      "children": [
+        {
+          "id": "13.01",
+          "name": "Evidence Records",
+          "status": "proposed"
+        },
+        {
+          "id": "13.02",
+          "name": "Execution Logs",
+          "status": "proposed"
+        },
+        {
+          "id": "13.03",
+          "name": "Version and Provenance Records",
+          "status": "proposed"
+        },
+        {
+          "id": "13.04",
+          "name": "Audit Trail",
+          "status": "proposed"
+        },
+        {
+          "id": "13.05",
+          "name": "Supabase Integration",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "key": "web-console",
+      "name": "IRIS Web Console",
+      "owner": "IRIS",
+      "status": "specified",
+      "children": [
+        {
+          "id": "14.01",
+          "name": "Architecture Tree and Navigation",
+          "status": "specified"
+        },
+        {
+          "id": "14.02",
+          "name": "Command Console",
+          "status": "specified"
+        },
+        {
+          "id": "14.03",
+          "name": "Node and Capability Inspector",
+          "status": "specified"
+        },
+        {
+          "id": "14.04",
+          "name": "Adapter and Packet Inspector",
+          "status": "proposed"
+        },
+        {
+          "id": "14.05",
+          "name": "Runtime Inspector",
+          "status": "proposed"
+        },
+        {
+          "id": "14.06",
+          "name": "Evidence Viewer",
+          "status": "specified"
+        },
+        {
+          "id": "14.07",
+          "name": "Responsive Presentation",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "key": "extension-builder",
+      "name": "Extension Builder",
+      "owner": "IRIS project",
+      "status": "observed",
+      "children": [
+        {
+          "id": "15.01",
+          "name": "Architecture JSON Source",
+          "status": "observed"
+        },
+        {
+          "id": "15.02",
+          "name": "Tree View and Search UI",
+          "status": "observed"
+        },
+        {
+          "id": "15.03",
+          "name": "App / MCP Metadata Editor",
+          "status": "observed"
+        },
+        {
+          "id": "15.04",
+          "name": "JSON Export",
+          "status": "observed"
+        },
+        {
+          "id": "15.05",
+          "name": "Adapter / Packet Contract Builder",
+          "status": "proposed"
+        },
+        {
+          "id": "15.06",
+          "name": "Runtime Registry Editor",
+          "status": "proposed"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "01",
+      "to": "02",
+      "type": "hosts"
+    },
+    {
+      "from": "02",
+      "to": "03",
+      "type": "invokes"
+    },
+    {
+      "from": "03",
+      "to": "06",
+      "type": "requests"
+    },
+    {
+      "from": "06",
+      "to": "04",
+      "type": "adapts"
+    },
+    {
+      "from": "04",
+      "to": "05",
+      "type": "encodes"
+    },
+    {
+      "from": "05",
+      "to": "09",
+      "type": "dispatches-to"
+    },
+    {
+      "from": "09",
+      "to": "10",
+      "type": "selects-node"
+    },
+    {
+      "from": "10",
+      "to": "11",
+      "type": "resolves-capability"
+    },
+    {
+      "from": "09",
+      "to": "07",
+      "type": "dispatches-execution"
+    },
+    {
+      "from": "07",
+      "to": "08",
+      "type": "selects-runtime-provider"
+    },
+    {
+      "from": "07",
+      "to": "12",
+      "type": "may-dispatch-device-work"
+    },
+    {
+      "from": "07",
+      "to": "13",
+      "type": "writes-execution-evidence"
+    },
+    {
+      "from": "13",
+      "to": "04",
+      "type": "provides-result-reference"
+    },
+    {
+      "from": "04",
+      "to": "03",
+      "type": "returns-result"
+    },
+    {
+      "from": "14",
+      "to": "13",
+      "type": "reads-evidence"
+    },
+    {
+      "from": "15",
+      "to": "01",
+      "type": "documents-architecture"
+    }
+  ],
+  "invariants": [
+    "One Node maps to one Capability; do not merge distinct node responsibilities.",
+    "Adapter and Packet are separate versioned contracts.",
+    "A successful request or dispatch is not proof of successful execution.",
+    "A runtime provider is not considered available until its version and execution are verified.",
+    "Evidence and provenance must be retained; derived summaries are rebuildable projections.",
+    "The architecture tree documents intended structure and must not overwrite authoritative runtime state."
+  ]
+}
