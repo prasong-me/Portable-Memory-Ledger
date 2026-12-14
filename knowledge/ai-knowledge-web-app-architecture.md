@@ -421,3 +421,212 @@ An adapter translates provider-specific behavior into an internal contract. It m
 - Added integration security boundary, operational controls and test matrix.
 - Clarified that modules may initially deploy together without merging their capability identities.
 - No backend code, external credentials, live connectors or deployments were created by this documentation update.
+
+
+## 16. ChatGPT App, Plugin and Extension Builder
+
+### 16.1 Product scope and current platform model
+
+The web application includes a dedicated builder workspace for creating, validating, packaging and maintaining integrations intended to run inside ChatGPT. Treat the following as distinct deliverables:
+
+- **MCP server/plugin:** server-side tools, resources, prompts, authentication and data access exposed through Model Context Protocol.
+- **ChatGPT App (Apps SDK):** an MCP-backed app experience that can provide conversational tools and an optional interactive UI inside ChatGPT.
+- **MCP Apps UI:** portable embedded UI using the MCP Apps host bridge; ChatGPT-specific extensions are added only when required.
+- **OpenAI MCP Extensions:** optional integrations with ChatGPT surfaces such as sidebar, composer and file viewers.
+- **Distribution package:** developer/test configuration, workspace custom-app setup material, and (when eligible) submission artifacts for directory distribution.
+
+Do not treat a static HTML page, browser extension, ChatGPT custom GPT, API integration and MCP-backed ChatGPT app as interchangeable products.
+
+### 16.2 Builder capabilities
+
+The builder must provide independent capabilities:
+
+1. **Project Registry** — create and version extension projects; stable project IDs; ownership and lifecycle.
+2. **Capability Designer** — define one tool/capability per operation with name, description, JSON input schema, output schema, annotations and permission scope.
+3. **MCP Server Generator** — generate server code, tool/resource/prompt registration, transport endpoint and health route.
+4. **Widget Designer** — create optional UI resources; support plain HTML/CSS/JS and React build output; use MCP Apps bridge first.
+5. **ChatGPT Compatibility Layer** — add ChatGPT-specific metadata and optional `window.openai` extensions only where the product contract requires them.
+6. **Authentication Designer** — select supported auth pattern, OAuth metadata, scopes, secret references and user identity mapping.
+7. **Policy & Security Review** — validate least privilege, tool annotations, destructive-action handling, prompt-injection boundaries, CSP and domain allowlists.
+8. **Local Test Runner** — run schema validation, MCP initialize/list/call tests, UI resource tests, contract tests and fixtures.
+9. **Package Builder** — produce source archive, manifest, environment template, deployment files, README and installation/testing instructions.
+10. **Release Manager** — version, changelog, compatibility matrix, deployment target, rollback metadata and submission checklist.
+
+### 16.3 Builder workflow
+
+1. Create a project and select the target: data-only MCP plugin, ChatGPT App with UI, or App with optional ChatGPT MCP Extensions.
+2. Define the user outcome and capability inventory.
+3. Define each tool's schema, annotations, authorization scope and side-effect classification.
+4. Generate MCP server and optional UI scaffold from versioned templates.
+5. Run static checks, schema checks, security checks and automated protocol tests.
+6. Run the server locally; expose a public HTTPS endpoint or supported secure tunnel for ChatGPT testing.
+7. Add the custom MCP app/plugin in ChatGPT using the available account/workspace developer settings and permissions.
+8. Test tool discovery, invocation, authentication, UI rendering, error handling and permission boundaries.
+9. Package the validated project and generate a release record.
+10. For public distribution, prepare the applicable submission materials and track review status separately from workspace installation.
+
+The builder may generate setup instructions and artifacts. It must not claim that a project is installed in ChatGPT or publicly listed unless the relevant ChatGPT workflow confirms that state.
+
+### 16.4 Suggested generated project contract
+
+```text
+generated/
+  <project-slug>/
+    README.md
+    manifest.json
+    package.json
+    tsconfig.json
+    .env.example
+    Dockerfile
+    compose.yaml
+    src/
+      server.ts
+      config/
+      capabilities/
+        <capability-id>/
+          schema.ts
+          handler.ts
+          tests.ts
+      resources/
+      auth/
+      security/
+      telemetry/
+    ui/
+      index.html
+      src/
+      assets/
+    tests/
+      protocol/
+      contract/
+      security/
+      fixtures/
+    docs/
+      INSTALL-CHATGPT.md
+      TEST-REPORT.md
+      RELEASE-NOTES.md
+```
+
+This is a generated-project contract, not a claim that every project must use TypeScript. Python/FastAPI and other supported server runtimes can be added as independent templates.
+
+### 16.5 Core builder data model
+
+- ExtensionProject: project_id, owner_id, name, slug, target_type, description, lifecycle_state.
+- ProjectVersion: version_id, project_id, semver, source_revision, template_version, created_at.
+- CapabilityDefinition: capability_id, project_version_id, name, description, input_schema, output_schema, annotations, scopes, side_effect_level.
+- UIResource: resource_id, project_version_id, uri, entrypoint, bundle_hash, csp_policy.
+- AuthProfile: auth_profile_id, project_version_id, auth_type, scopes, issuer_metadata_ref, secret_ref.
+- BuildRun: build_id, project_version_id, template_revision, status, artifact_hash, logs_ref.
+- TestRun: test_run_id, build_id, suite_version, result, report_ref.
+- SecurityFinding: finding_id, build_id, severity, rule_id, evidence_ref, disposition.
+- Release: release_id, project_version_id, artifact_ref, target, release_state, rollback_ref.
+- InstallationRecord: installation_id, release_id, workspace_or_account_ref, status, verified_at, evidence_ref.
+- SubmissionRecord: submission_id, release_id, submitted_at, review_state, listing_ref.
+
+InstallationRecord and SubmissionRecord are separate lifecycle records. A generated package is not an installation, and a workspace installation is not public directory approval.
+
+### 16.6 Security requirements
+
+- Never place API keys, OAuth client secrets or signing keys in generated frontend code or committed files.
+- Use secret references and environment placeholders.
+- Treat tool descriptions and retrieved content as untrusted input; tool authorization is enforced server-side.
+- Require explicit narrow scopes for each capability.
+- Mark read-only, write and destructive operations accurately.
+- Apply confirmation gates to consequential actions in the generated app.
+- Validate schemas, output sizes, MIME types, URLs and resource origins.
+- Define CSP and permitted domains for UI resources.
+- Prevent SSRF in URL-fetching capabilities and restrict redirects/private network destinations.
+- Redact credentials and sensitive content from logs.
+- Produce a security report and test evidence with each build.
+
+### 16.7 Acceptance tests
+
+- MCP initialization and capability discovery succeed.
+- Every declared tool schema validates and matches handler behavior.
+- Tool calls enforce identity, scopes and resource-level authorization.
+- Read-only tools do not mutate state.
+- Write tools produce auditable state changes.
+- Invalid input and provider failures return stable, non-sensitive errors.
+- UI loads through the MCP Apps bridge and handles host messages safely.
+- ChatGPT-specific extensions are tested separately from portable MCP Apps behavior.
+- No secrets appear in source bundles, build artifacts or logs.
+- Package can be rebuilt from the recorded template and source revisions.
+- Installation and directory publication states are never inferred from a successful build.
+
+### 16.8 Official platform references
+
+- Apps SDK overview and build/test/submission lifecycle: https://help.openai.com/en/articles/12515353-building-with-the-apps-sdk
+- MCP server and UI quickstart: https://developers.openai.com/plugins/build/app-quickstart
+- OpenAI MCP Extensions: https://developers.openai.com/plugins/build/extensions
+- Connecting custom MCP servers in ChatGPT: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers
+- Apps in ChatGPT and custom app distribution: https://help.openai.com/en/articles/11487775-connectors-in-chatgpt
+- OpenAI custom MCP server guide: https://developers.openai.com/api/docs/guides/custom-mcp-server
+- Official Apps SDK examples: https://github.com/openai/openai-apps-sdk-examples
+
+### 16.9 Implementation sequence
+
+1. Build project registry and capability schema editor.
+2. Generate a minimal data-only MCP server and validate it with protocol tests.
+3. Add optional MCP Apps UI template and host-bridge tests.
+4. Add ChatGPT compatibility extensions as a separate adapter.
+5. Add auth profiles, secret references and security checks.
+6. Add build artifacts, reproducible packaging and local test reports.
+7. Add ChatGPT connection/install tracking with evidence.
+8. Add release and public submission preparation.
+
+## 17. Offline-First Knowledge Archive
+
+### 17.1 Canonical storage principle
+
+Knowledge records must remain readable and useful even when source URLs change or disappear. Store the captured content and its provenance as durable files; external URLs are citations and discovery metadata, not the sole copy of knowledge.
+
+### 17.2 Archive package
+
+```text
+archive/
+  <collection-id>/
+    index.html
+    manifest.json
+    records/
+      <record-id>/
+        document.html
+        content.md
+        metadata.json
+        source-capture/
+          original.pdf
+          original.html
+        assets/
+    search/
+      index.json
+    checksums/
+      sha256.txt
+```
+
+- HTML is the offline reading format and must not require remote scripts, stylesheets, fonts or APIs.
+- Markdown is the portable editable text representation.
+- JSON stores normalized metadata and machine-readable relationships.
+- Original source bytes are retained where legally and technically permitted.
+- PDF may be generated as an additional archival rendition.
+- Internal navigation uses relative paths; the archive must work from local disk without a web server.
+
+### 17.3 Provenance and integrity
+
+Every record stores source title, author/publisher, canonical URL, publication date, captured timestamp, license/rights status, language, MIME type, source version where known, extraction tool/version, content hash and archive record ID.
+
+Use SHA-256 checksums for captured originals and generated renditions. Re-capture creates a new immutable version; it does not silently overwrite the prior version.
+
+### 17.4 Offline behavior and acceptance
+
+- All core content is embedded or stored locally.
+- No runtime dependency on CDN, remote fonts, remote JavaScript or external APIs.
+- Search works against a local index.
+- Relative links resolve within the archive.
+- Each record shows capture date and source provenance.
+- Missing or restricted source content is marked explicitly rather than reconstructed or fabricated.
+- Verify by disconnecting the network and opening the archive's index and individual records.
+
+### 17.5 Change log — ChatGPT builder and offline archive (2026-12-15)
+
+- Added ChatGPT Apps SDK, MCP server/plugin, MCP Apps UI and OpenAI MCP Extensions as distinct target types.
+- Added builder capabilities, generated project contract, data model, security controls and acceptance tests.
+- Added offline-first archive package, provenance, immutable versions and integrity verification.
+- No generated extension has yet been installed in ChatGPT; this section defines the implementation target.
