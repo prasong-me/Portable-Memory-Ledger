@@ -299,3 +299,31 @@ Copy the following into a newly opened ChatGPT conversation. Keep this conversat
 ## 8. Route change log
 
 - 2026-12-15: Created 50-window execution route as a new additive artifact. Window 01 remains complete and unchanged. Window 02 is next. No earlier project artifacts were deleted or overwritten.
+
+
+## 9. Additive execution record — Window 02 (2026-12-15)
+
+This section is appended as a new route record. Sections 1–8 above are retained verbatim; no prior route content is removed or rewritten.
+
+- Window 01: COMPLETE — retained; no changes.
+- Window 02: COMPLETE — source reading, normalization, evidence classification, gap register, read-back verification, and Window 03 handoff completed.
+- Windows 03–50: NOT STARTED.
+- Current route cursor: WINDOW 03.
+
+### Window 02 accepted outputs
+1. Reader report: [knowledge/reader-window-02-source-register-evidence-quality-2026-12-15.md](../knowledge/reader-window-02-source-register-evidence-quality-2026-12-15.md)
+   - Commit: `eda74df1fad43fe980892ced3cc9809cca5fa52f`
+   - Blob SHA: `573794b8db13ce13c6f4748039c83de15815d1ef`
+   - 18 source URLs normalized; 15 documented fact claims; 10 engineering inferences; 12 NOT OBSERVED gaps.
+2. Handoff: [handoffs/handoff-window-02-to-window-03-2026-12-15.md](../handoffs/handoff-window-02-to-window-03-2026-12-15.md)
+   - Commit: `1fb6b528f78fee84cc101c392672c1e919fb176d`
+   - Blob SHA: `108302680a5df4e229869fa11cba3df719685309`
+
+### Retention and correction record
+- The original Window 01 research, Window 01→02 handoff, architecture document, implementation specification, original route content, and parallel-analysis addendum remain retained.
+- The two Window 02 artifacts remain retained as evidence attachments, but the parent route above is the controlling execution record.
+- Correction: the earlier execution report stated Window 02 was complete but failed to update this controlling route. This appended record repairs that control-state omission without removing the earlier record or any artifact.
+- No code implementation, infrastructure provisioning, or deployment was performed in Window 02.
+
+### Next controlled action
+Start WINDOW 03 — RESEARCH: OpenAI Apps SDK / MCP / Extensions deep dive, using the Window 02→03 handoff. Do not skip Window 03 or begin implementation before the route's research, requirements, and architecture gates are satisfied.
