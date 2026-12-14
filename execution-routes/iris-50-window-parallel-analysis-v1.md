@@ -134,3 +134,21 @@ Use the parent 50-window route and this addendum as the control baseline. Analyz
 ## 9. Next action
 Start Window 02 — Knowledge Reader using the existing handoff:
 https://github.com/prasong-me/Portable-Memory-Ledger/blob/main/handoffs/handoff-window-01-to-window-02-2026-12-15.md
+
+## 10. Additive execution-state update — 2026-12-15
+
+This update is appended; Sections 1–9 above remain retained verbatim.
+
+- Window 01: COMPLETE.
+- Window 02: COMPLETE — reader report and Window 02→03 handoff created, read back, and verified.
+- Windows 03–50: NOT STARTED.
+- Parallel analysis coverage: 50/50 work packages.
+- Execution completion: 2/50 windows.
+- Current execution cursor: Window 03 — OpenAI Apps SDK / MCP / Extensions research.
+
+Evidence:
+- Reader report blob SHA: `573794b8db13ce13c6f4748039c83de15815d1ef`.
+- Window 02→03 handoff blob SHA: `108302680a5df4e229869fa11cba3df719685309`.
+- Controlling route appended with this same Window 02 completion record; route blob SHA after update: `d4d673a60c0b8abdc678ecf32b04a45d5e8ea8c2`.
+
+Correction: the prior Section 7 state (Window 02 NEXT ACTIVE; execution 1/50) is preserved as a historical snapshot. This appended record is the current state and supersedes it operationally without deleting or rewriting the earlier snapshot.
