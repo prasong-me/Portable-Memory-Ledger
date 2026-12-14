@@ -7,6 +7,7 @@
 ## Contents
 
 - [Machine-readable architecture tree](architecture-tree.json)
+- [Hierarchical ID convention](../../contracts/identity/hierarchical-id-convention.md)
 - [Human-readable tree](architecture-tree.md)
 - [Component boundaries](component-boundaries.md)
 - [Execution and return flow](execution-flow.md)
