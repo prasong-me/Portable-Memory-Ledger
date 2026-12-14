@@ -630,3 +630,163 @@ Use SHA-256 checksums for captured originals and generated renditions. Re-captur
 - Added builder capabilities, generated project contract, data model, security controls and acceptance tests.
 - Added offline-first archive package, provenance, immutable versions and integrity verification.
 - No generated extension has yet been installed in ChatGPT; this section defines the implementation target.
+
+
+## 18. Unified Knowledge Tree and Relationship Graph — canonical integration model (additive, 2026-12-15)
+
+### 18.1 Governing principle
+
+The knowledge platform is one connected knowledge system, not a collection of independent document folders or isolated product modules. The tree provides stable navigation and ownership; the relationship graph connects concepts, evidence, requirements, decisions, architecture, implementation, tests and runtime observations across branches. Every captured item is addressable from both its parent branch and its relationships.
+
+The architecture document is the system-level design root. The source catalog is the research-source register. The OpenAI runtime knowledge base, Cloudflare/runtime notes, research records, reader reports, implementation specification, and execution route are linked branches under that root. They are not competing master documents.
+
+### 18.2 Canonical tree
+
+```text
+Portable Memory Ledger (PML)
+└── AI Knowledge & Memory Platform
+    ├── 01 Knowledge Governance
+    │   ├── identity, ownership, workspace, access policy
+    │   ├── provenance, rights, retention, audit, version policy
+    │   └── evidence quality, freshness, confidence, review state
+    ├── 02 Knowledge Library
+    │   ├── Sources and source captures
+    │   ├── Documents and immutable document versions
+    │   ├── Extracted content, attachments and assets
+    │   ├── Concepts, topics, entities and terminology
+    │   ├── Claims, facts, inferences and unresolved questions
+    │   └── Collections, taxonomies and user annotations
+    ├── 03 Knowledge Processing
+    │   ├── capture / upload / import
+    │   ├── parsing / OCR / normalization
+    │   ├── classification / entity and concept extraction
+    │   ├── human review / correction / approval
+    │   ├── chunking / indexing / embeddings
+    │   └── offline archive / export / integrity checks
+    ├── 04 Knowledge Retrieval and Reasoning
+    │   ├── tree navigation and graph traversal
+    │   ├── lexical / semantic / hybrid search
+    │   ├── RAG context assembly and citations
+    │   ├── conflict and freshness detection
+    │   └── retrieval and answer evaluation
+    ├── 05 AI and Model Knowledge
+    │   ├── AI foundations and model families
+    │   ├── OpenAI / ChatGPT / APIs / Apps SDK / MCP
+    │   ├── agents, tools, orchestration and runtimes
+    │   ├── training, fine-tuning, PEFT and datasets
+    │   └── evaluation, governance, safety and security
+    ├── 06 Platform and Engineering Knowledge
+    │   ├── Cloudflare and hosting/runtime
+    │   ├── FastAPI / Python / backend
+    │   ├── React / TypeScript / frontend
+    │   ├── PostgreSQL / pgvector / object storage / queues
+    │   ├── networking / identity / observability / operations
+    │   └── architecture decisions and deployment constraints
+    ├── 07 Product and System Design
+    │   ├── user goals and workflows
+    │   ├── functional / non-functional requirements
+    │   ├── domain model and API contracts
+    │   ├── components, modules and capability boundaries
+    │   └── security and acceptance criteria
+    ├── 08 Implementation and Extension Factory
+    │   ├── application source modules
+    │   ├── MCP server / ChatGPT App / MCP UI templates
+    │   ├── capability schemas and generated projects
+    │   ├── build artifacts, packages and releases
+    │   └── connection / installation / publication evidence
+    ├── 09 Verification and Operations
+    │   ├── unit / integration / protocol / security tests
+    │   ├── test runs, findings and fixes
+    │   ├── deployment revisions and runtime observations
+    │   ├── incidents, backups, restore and rollback
+    │   └── operational runbooks
+    └── 10 Execution Lineage
+        ├── route and window records
+        ├── work evidence and acceptance decisions
+        ├── commits and immutable artifact references
+        └── handoffs and release history
+```
+
+### 18.3 Graph relationships across branches
+
+Every node may have multiple relationships; it is not restricted to one parent. Minimum typed edges:
+
+- CONTAINS: collection, folder, document or component contains a child.
+- DERIVED_FROM: extracted text, summary, claim or artifact came from a source/version.
+- CITES: claim, requirement or decision cites a source passage.
+- ABOUT: document, claim or artifact concerns a concept, entity or topic.
+- SUPPORTS / CONTRADICTS: evidence supports or conflicts with a claim.
+- REFINES: a later claim, requirement or design narrows an earlier one without erasing it.
+- DEPENDS_ON: component, decision or task depends on another node.
+- IMPLEMENTS: code module or API implements a requirement/design node.
+- TESTED_BY: requirement, component or release is covered by test cases and test runs.
+- DEPLOYED_AS: source revision or package maps to a deployment/runtime revision.
+- OBSERVED_IN: runtime fact or verification is tied to its exact observation.
+- VERSION_OF: immutable revision belongs to a logical document/artifact.
+- SUPERSEDES: a newer approved node replaces a decision for current use while retaining the old node and its history. This edge never deletes the prior node.
+
+### 18.4 Minimum canonical node contract
+
+Every knowledge node carries:
+- stable node_id and node_type;
+- canonical title and normalized summary;
+- parent_id for tree placement, where applicable;
+- source_id / source_version_id and exact source locator where derived;
+- created_at, captured_at, updated_at and immutable version identifier;
+- owner/workspace and access classification;
+- language, MIME/content type and content hash where applicable;
+- status: captured, processing, needs_review, verified, disputed, restricted or archived;
+- evidence class: observed_fact, source_claim, inference, decision, requirement, implementation or test_result;
+- freshness/review date and confidence where meaningful.
+
+Relationships are first-class records with relationship_id, from_node_id, relationship_type, to_node_id, provenance, confidence, created_at and reviewer/status. Never infer an edge silently from keyword similarity; extracted candidate links remain pending review until accepted or explicitly marked machine-suggested.
+
+### 18.5 Existing repository knowledge mapped into this tree
+
+The following existing files are retained and become linked nodes under the canonical tree:
+
+- knowledge/ai-km-research-catalog.md → 05 AI and Model Knowledge; 06 Platform and Engineering Knowledge; source-register entry point.
+- knowledge/ai-knowledge-web-app-architecture.md → root architecture and canonical tree definition.
+- knowledge/chatgpt-extension-builder-implementation-spec.md → 07 Product and System Design; 08 Implementation and Extension Factory.
+- knowledge/openai-chatgpt-runtime-knowledge-base.md → 05 AI and Model Knowledge; OpenAI/ChatGPT runtime branch.
+- knowledge/iris-token-free-html-execution-clients.md → 06 Platform and Engineering Knowledge; runtime and delivery decision evidence.
+- knowledge/research-window-01-cloudflare-openai-mcp-2026-12-15.md → 06 Platform and Engineering Knowledge; source-backed research evidence.
+- knowledge/reader-window-02-source-register-evidence-quality-2026-12-15.md → 01 Knowledge Governance; source quality and evidence review.
+- execution-routes/iris-project-execution-route-50-windows-v1.md and execution-routes/iris-50-window-parallel-analysis-v1.md → 10 Execution Lineage; project execution control, not independent knowledge silos.
+- handoffs/* → 10 Execution Lineage; transition records linked to the source and destination window nodes.
+
+### 18.6 Retrieval and user experience implications
+
+The UI must expose one connected knowledge workspace with:
+1. Tree navigation for browsing the canonical hierarchy.
+2. Graph/relationship view for traversing cross-branch links.
+3. Unified search across titles, content, metadata, claims, entities and relationships.
+4. A node detail view showing content, provenance, version history, evidence status, parent path, inbound/outbound links and related implementation/tests.
+5. A capture inbox where new material is preserved first, then parsed, linked and reviewed; no source is discarded because classification is incomplete.
+6. A “why is this connected?” explanation for every suggested or accepted relationship.
+7. Filters for observed facts, source claims, inference, decisions, unresolved gaps and stale evidence.
+
+### 18.7 Storage and implementation consequences
+
+- Add a canonical knowledge_nodes table and a knowledge_relationships table; domain tables such as sources, documents, versions, chunks, requirements, components, tests and deployments reference their canonical node_id.
+- Keep immutable source/document version tables and object storage as defined in the existing architecture. The graph is an index and relationship layer over those records, not a replacement for source bytes.
+- Use PostgreSQL adjacency/relational edges first; recursive CTEs support tree traversal and graph queries. Introduce a separate graph database only if measured query scale or graph algorithms justify it.
+- Maintain materialized search projections for full-text and vector retrieval, but retain canonical nodes/edges as the authoritative relationship model.
+- Ingestion must create the source/document nodes before enrichment. Entity extraction, concept tagging and relationship suggestions are additive; a failed enrichment step must never lose the captured source.
+- Every requirement-to-code-to-test-to-deployment path must be traversable in both directions.
+
+### 18.8 System-wide acceptance criteria
+
+1. A newly captured source remains retrievable even if parsing or classification fails.
+2. Every document can be navigated through its tree parent and related graph edges.
+3. A source passage can be traversed to its claims, decisions, requirements, code modules and tests where links exist.
+4. Conflicting claims coexist with provenance and are never silently overwritten.
+5. New versions preserve previous versions and their incoming/outgoing relationship history.
+6. The same entity or concept can be linked from multiple branches without duplicating its canonical identity.
+7. Search results explain why each result matched and expose its source lineage.
+8. A user can move from a runtime observation back to the exact deployment, code revision, requirement and original evidence.
+9. No existing knowledge file is treated as disposable; migration into canonical nodes adds links and metadata while preserving the original file and its history.
+
+### 18.9 Change record
+
+This additive section establishes the unified tree-plus-graph model across the existing knowledge corpus, product architecture, implementation, verification and execution lineage. It does not claim that the database schema, graph UI or ingestion linker has already been implemented.
