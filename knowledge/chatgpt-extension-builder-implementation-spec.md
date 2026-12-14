@@ -226,3 +226,97 @@ Separate dataset curation, RAG evaluation, training job orchestration and model 
 - 2026-12-15: Initial implementation specification created.
 - Scope includes persistent knowledge/memory, offline archive, ChatGPT MCP/plugin/App builder, testing, packaging and connection tracking.
 - This specification does not claim that the application, generated extension, deployment or ChatGPT installation already exists.
+
+
+## 16. Executable foundation contract — persistence and ingestion (additive, 2026-12-15)
+
+This section turns the existing product requirements into the first implementable persistence contract. It extends this specification; it does not replace earlier sections or claim that migrations or services have already been deployed.
+
+### 16.1 Canonical ownership and lifecycle
+
+- PostgreSQL is the system of record for identities, source metadata, document versions, processing state, permissions, audit events and references to stored objects.
+- R2 is the private byte store for captured originals, extracted renditions, archive exports and build artifacts. Database rows hold object keys and integrity metadata, never public bucket URLs.
+- A source is a provenance identity. A document is a logical knowledge item. A document version is immutable captured content. Re-capture creates another version; it never mutates the previous version.
+- Ingestion is asynchronous after the upload/capture request has been accepted. The API returns a job identifier and a durable state; workers own parsing and normalization.
+- Derived chunks and embeddings are versioned against a document version and an embedding model identifier. Re-indexing must not rewrite source bytes or historical metadata.
+
+### 16.2 PostgreSQL migration baseline
+
+Use UUID primary keys, UTC timestamps (timestamptz), explicit tenant/owner scope, and foreign keys. The first migration set must create these tables in dependency order:
+
+1. workspaces: id, name, created_at.
+2. users: id, issuer, subject, email, created_at; unique (issuer, subject).
+3. workspace_memberships: workspace_id, user_id, role, created_at; unique (workspace_id, user_id).
+4. sources: id, workspace_id, canonical_url, publisher, title, rights_status, created_by, created_at.
+5. documents: id, workspace_id, source_id, title, current_version_id, lifecycle_state, created_at.
+6. document_versions: id, document_id, version_number, captured_at, mime_type, language, content_sha256, object_key, markdown_object_key, metadata_json, created_by; unique (document_id, version_number) and unique (document_id, content_sha256).
+7. ingestion_jobs: id, workspace_id, document_version_id, job_type, status, attempt_count, idempotency_key, error_code, created_at, updated_at; unique (workspace_id, idempotency_key).
+8. document_chunks: id, document_version_id, chunk_index, content, token_count, content_sha256, search_vector; unique (document_version_id, chunk_index).
+9. audit_events: id, workspace_id, actor_user_id, action, resource_type, resource_id, correlation_id, details_json, created_at.
+
+Enable pgcrypto for UUID/hash helpers where permitted and vector only in the migration that introduces embeddings. Keep the first migration independently deployable without requiring an embedding provider.
+
+### 16.3 Required indexes and integrity rules
+
+- B-tree indexes: documents(workspace_id, created_at desc), document_versions(document_id, version_number desc), ingestion_jobs(status, created_at), and audit_events(workspace_id, created_at desc).
+- GIN index on document_chunks(search_vector) for PostgreSQL full-text retrieval.
+- Unique idempotency key per workspace prevents duplicate ingestion jobs on client retries.
+- Enforce workspace authorization in service queries and database constraints where practical; never rely on frontend filtering.
+- A document's current_version_id must reference one of its own versions. Enforce through a deferred constraint trigger or maintain it transactionally in the domain service with an integrity test.
+- Object writes use content-addressed or version-scoped keys. Never reuse a prior immutable version's key for new bytes.
+- Deletion/retention is a separately authorized workflow with audit evidence; normal update APIs cannot physically erase historical versions.
+
+### 16.4 Ingestion state machine
+
+Allowed transitions:
+
+```text
+accepted -> queued -> fetching -> parsing -> normalizing -> stored -> indexed
+                 |         |          |             |
+                 +------ retryable_failure <--------+
+                 +------ terminal_failure
+```
+
+- Every transition records timestamp, attempt number and correlation ID.
+- Retryable failures use bounded exponential backoff and a dead-letter state after the configured maximum attempts.
+- A worker must be idempotent: the same job and source version cannot create duplicate chunks or duplicate immutable object versions.
+- Parsing must preserve original bytes separately from extracted text. Unsupported or restricted content is recorded as a typed outcome, not silently discarded.
+- The API exposes job state and safe error codes; internal stack traces and credentials never leave server logs.
+
+### 16.5 Initial API request/response contract
+
+POST /api/v1/documents accepts multipart content or a previously authorized object reference plus:
+- workspace_id
+- source: canonical URL, title, publisher and rights status where known
+- capture_metadata: capture timestamp, MIME type and language where known
+- idempotency_key
+
+Successful acceptance returns 202 Accepted with document_id, document_version_id, ingestion_job_id, and status="queued". The response does not claim parsing, indexing or retrieval is complete.
+
+GET /api/v1/ingestion-jobs/{job_id} returns the current state, timestamps, attempt count and a stable error code if failed.
+
+GET /api/v1/documents/{document_id} returns document metadata and immutable version summaries. Content access is a separate authorized operation that resolves private object references server-side.
+
+### 16.6 Cloudflare runtime boundary
+
+- React/Vite static assets are served by a Cloudflare Worker deployment. The Worker is the public routing boundary and applies request IDs, CORS policy, rate limits and authentication handoff.
+- FastAPI remains a separately deployable Python service. Cloudflare Containers is the intended candidate runtime, but its account availability, resource limits, networking and operational fit must be established before it becomes a release dependency.
+- Do not pass a Workers binding object such as Hyperdrive directly into a Container. The Python service needs a network-reachable PostgreSQL connection path with TLS and bounded pooling. Hyperdrive may be used by Worker-side database operations only where its supported binding model applies.
+- R2 access is private and scoped. Worker and Container access paths must use supported credentials/bindings or a narrowly scoped service boundary; no public bucket is required.
+- Queues carry job identifiers and minimal routing metadata, not document bodies or secrets. Workers/consumers fetch authorized content from private storage.
+- If Containers cannot satisfy the required Python runtime or network path on the selected account/plan, retain the API contract and deploy FastAPI to a compatible container host while keeping the frontend, R2 and queue integration Cloudflare-first. This is a runtime substitution, not a product redesign.
+
+### 16.7 First implementation acceptance tests
+
+1. Create a workspace and authorized membership; reject cross-workspace reads.
+2. Submit the same ingestion request twice with the same idempotency key; exactly one job is created.
+3. Upload a fixture; verify original bytes and SHA-256 are retained in private object storage.
+4. Retry a worker after simulated failure; no duplicate document version or chunk rows are created.
+5. Create a second capture; the first version and its checksum remain unchanged.
+6. Query job status through the API and verify each state transition is auditable.
+7. Search a stored chunk through PostgreSQL full-text search without requiring an embedding provider.
+8. Confirm API responses never expose private object keys as public URLs, secrets, or stack traces.
+
+### 16.8 Implementation order
+
+Implement in this order without creating parallel duplicate specifications: workspace/identity persistence → source/document/version migrations → ingestion job state machine → private object adapter → parser worker → full-text indexing → authenticated read APIs. Add vector embeddings only after the deterministic text-ingestion path passes its acceptance tests.
