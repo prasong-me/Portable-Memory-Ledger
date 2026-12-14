@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import BuildRun, ExtensionProject
+from app.models import BuildRun, CapabilityDefinition, ExtensionProject
 from app.schemas import ExtensionProjectCreate, ExtensionProjectRead
 from app.services.generator import build_mcp_package
 
@@ -14,7 +14,7 @@ router = APIRouter(prefix="/extensions/projects", tags=["extensions"])
 @router.post("", response_model=ExtensionProjectRead, status_code=201)
 def create_project(payload: ExtensionProjectCreate, db: Session = Depends(get_db)):
     project = ExtensionProject(name=payload.name, slug=payload.slug, description=payload.description, target_type=payload.target_type)
-    project.capabilities = [cap.model_dump() for cap in payload.capabilities]
+    project.capabilities = [CapabilityDefinition(**cap.model_dump()) for cap in payload.capabilities]
     db.add(project)
     try:
         db.commit()
