@@ -171,3 +171,18 @@ Current reclassification under this acceptance rule:
 Completion gate: correct work window identified; real operation/implementation performed; visible result shown; workflow exercised; verification captured; controlling route additively updated. Otherwise status is WORK IN PROGRESS, BLOCKED, or INCONCLUSIVE.
 
 Do not close or delete any prior window, file, commit, or history. Do not create document-only substitutes. Continue independent work where a platform/account blocker prevents a specific operation, and record only observed evidence.
+
+
+## 12. Live workbench deployment and execution state (2026-12-15)
+
+Additive record; all previous analysis and status snapshots remain unchanged and retained.
+
+Observed live deliverable:
+- URL: https://iris-50-window-workbench-zv1mcx.v2.appdeploy.ai/
+- App ID: iris-50-window-workbench-zv1mcx
+- Status: ready
+- Backend health: {"status":"ok","service":"iris-50-window-workbench"}
+- UI inspection: 50/50 work windows rendered; W01 selected; work evidence form, append-only history and acceptance gate visible.
+- AppDeploy QA: zero frontend, network, and backend errors.
+
+This constitutes a real deployed execution workbench, not a document-only artifact. It does not itself complete all 50 domain work packages. The W01 activity log has not yet been submitted through the UI because the browser automation session could not start (wallet balance insufficient). Therefore W01 remains WORK IN PROGRESS and the accepted count remains 0/50. Windows 02–50 remain NOT STARTED.
