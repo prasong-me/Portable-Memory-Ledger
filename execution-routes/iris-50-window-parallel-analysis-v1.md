@@ -152,3 +152,22 @@ Evidence:
 - Controlling route appended with this same Window 02 completion record; route blob SHA after update: `d4d673a60c0b8abdc678ecf32b04a45d5e8ea8c2`.
 
 Correction: the prior Section 7 state (Window 02 NEXT ACTIVE; execution 1/50) is preserved as a historical snapshot. This appended record is the current state and supersedes it operationally without deleting or rewriting the earlier snapshot.
+
+
+## 11. Additive acceptance-policy correction — actual work and visible result required (2026-12-15)
+
+This section is appended. Sections 1–10 and all historical state snapshots remain retained verbatim.
+
+A 50-window work package is not accepted by document creation alone. Every window requires actual scope-specific work, an inspectable user-facing result in the correct work window or linked live runtime, exercised workflow, and verification evidence. Reports and handoffs are supporting audit records only.
+
+Current reclassification under this acceptance rule:
+- Window 01: research artifacts retained; not accepted as a complete working window.
+- Window 02: source-review artifacts retained; not accepted as a complete working window.
+- Windows 03–50: not started under the new acceptance rule.
+- Historical 1/50 and 2/50 execution claims above remain as historical snapshots only; they are not the current accepted completion count.
+- Current accepted working-window completion: 0/50.
+- Current cursor: Window 01 acceptance remediation, then proceed in route order.
+
+Completion gate: correct work window identified; real operation/implementation performed; visible result shown; workflow exercised; verification captured; controlling route additively updated. Otherwise status is WORK IN PROGRESS, BLOCKED, or INCONCLUSIVE.
+
+Do not close or delete any prior window, file, commit, or history. Do not create document-only substitutes. Continue independent work where a platform/account blocker prevents a specific operation, and record only observed evidence.
