@@ -414,3 +414,61 @@ Each source record carries title, author/organization, date, URL, source type, t
 - Added foundational Transformer, BERT, few-shot LLM, RAG, LoRA, QLoRA, DPO and domain-adaptation research.
 - Recorded time-sensitive OpenAI fine-tuning availability caveat for re-verification.
 - No model training, application deployment or live API integration was performed.
+
+
+## ChatGPT Apps, MCP plugins and extensions — official platform sources
+
+#### AI-CHATGPT-001 — Building with the Apps SDK
+- Organization: OpenAI | Updated: 2026-12-13 (page reports updated 2 days before 2026-12-15)
+- URL: https://help.openai.com/en/articles/12515353-building-with-the-apps-sdk
+- Type: Official Help Center documentation
+- Tags: Apps-SDK, ChatGPT-apps, MCP, developer-workflow, submission
+- Summary: Describes building app logic and UI with Apps SDK/MCP, connecting an existing backend, testing custom MCP apps in ChatGPT and preparing app submissions.
+- Relevance: Defines the builder lifecycle from development through ChatGPT testing and submission.
+- Learning mode: APPLICATION_ENGINEERING | Verification: Official page retrieved 2026-12-15.
+
+#### AI-CHATGPT-002 — MCP server and UI quickstart
+- Organization: OpenAI | Date: Rolling developer documentation; checked 2026-12-15
+- URL: https://developers.openai.com/plugins/build/app-quickstart
+- Type: Official developer quickstart
+- Tags: MCP-server, MCP-Apps, UI-resource, tool-registration, transport
+- Summary: Demonstrates an MCP server with tools and optional UI, MCP Apps host bridge and server endpoint setup.
+- Relevance: Primary implementation reference for generated server and widget templates.
+- Learning mode: APPLICATION_ENGINEERING | Verification: Official page retrieved 2026-12-15.
+
+#### AI-CHATGPT-003 — Plugin Extensions
+- Organization: OpenAI | Date: Rolling developer documentation; checked 2026-12-15
+- URL: https://developers.openai.com/plugins/build/extensions
+- Type: Official developer documentation
+- Tags: MCP-extensions, sidebar, composer, file-viewer, TypeScript-SDK, Python-SDK
+- Summary: Describes OpenAI MCP Extensions for integrating plugins with ChatGPT surfaces including sidebar, composer and file viewers.
+- Relevance: Defines optional extension-specific capabilities beyond standard MCP tools and MCP Apps UI.
+- Learning mode: APPLICATION_ENGINEERING | Verification: Official page retrieved 2026-12-15.
+
+#### AI-CHATGPT-004 — Connecting custom MCP servers in ChatGPT
+- Organization: OpenAI | Updated: 2026-12-13 (page reports updated 2 days before 2026-12-15)
+- URL: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers
+- Type: Official Help Center documentation
+- Tags: custom-MCP, ChatGPT-connection, workspace-permissions, authentication, installation
+- Summary: Explains availability, workspace permissions, endpoint/authentication setup, tool scanning and publishing controls for custom MCP servers.
+- Relevance: Separates generated package, workspace connection and publication states.
+- Learning mode: APPLICATION_ENGINEERING | Verification: Official page retrieved 2026-12-15.
+
+#### AI-CHATGPT-005 — Apps in ChatGPT
+- Organization: OpenAI | Updated: 2026-12-13 (page reports updated 2 days before 2026-12-15)
+- URL: https://help.openai.com/en/articles/11487775-connectors-in-chatgpt
+- Type: Official Help Center documentation
+- Tags: ChatGPT-apps, custom-apps, Plugins-directory, distribution
+- Summary: Describes apps as integrations, custom MCP-backed apps and the distinction between workspace custom-app availability and plugin-directory distribution.
+- Relevance: Prevents the builder from treating connection and public listing as the same operation.
+- Learning mode: APPLICATION_ENGINEERING | Verification: Official page retrieved 2026-12-15.
+
+#### AI-CHATGPT-006 — Official Apps SDK examples
+- Organization: OpenAI | Repository: openai/openai-apps-sdk-examples | Checked: 2026-12-15
+- URL: https://github.com/openai/openai-apps-sdk-examples
+- Type: Official example repository
+- Tags: Apps-SDK, sample-apps, MCP, testing, deployment
+- Summary: Provides example implementations and testing guidance for adding apps to ChatGPT, including local server exposure for development.
+- Relevance: Use as an upstream template and validation reference rather than inventing generated patterns.
+- Learning mode: APPLICATION_ENGINEERING | Verification: Official repository located 2026-12-15.
+
