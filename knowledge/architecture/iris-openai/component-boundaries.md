@@ -34,3 +34,17 @@ Preserve the rule **1 Node = 1 Capability**. A node may be referenced by more th
 ## Runtime separation
 
 Python execution, Java execution, and backend server hosting are separate runtime provider classes. A runtime registry should identify provider type, supported version, execution interface, isolation boundary, dependencies, and verification evidence. Do not claim availability from a configuration record alone.
+
+
+## Hierarchical identity convention
+
+A deterministic ID Generator is positioned before the root tree. It creates IDs from tree depth and sibling order; it does not create a separate node or data layer.
+
+| Tree position | ID shape | Example |
+|---|---|---|
+| Root | One uppercase letter | `A`, `B`, `C` |
+| Second level | Two uppercase letters | `AA`, `AB`, `BA` |
+| Third level | Three uppercase letters | `AAA`, `AAB`, `BAA` |
+| Alphabet exhausted within a sibling group | Append numeric overflow suffix | `A1`, `AA1`, `AAA1` |
+
+The alphabetic sequence is used first. A numeric suffix is added only after the 26 available alphabetic suffixes for that sibling group are exhausted. IDs are unique and stable. Relationship edges refer to existing IDs and never change the identity of a node.
