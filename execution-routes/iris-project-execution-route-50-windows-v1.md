@@ -327,3 +327,46 @@ This section is appended as a new route record. Sections 1–8 above are retaine
 
 ### Next controlled action
 Start WINDOW 03 — RESEARCH: OpenAI Apps SDK / MCP / Extensions deep dive, using the Window 02→03 handoff. Do not skip Window 03 or begin implementation before the route's research, requirements, and architecture gates are satisfied.
+
+
+## 10. Additive acceptance-policy correction — visible working-window requirement (2026-12-15)
+
+This section is an additive correction. Sections 1–9 and all prior records remain retained verbatim.
+
+### User acceptance rule
+A window is NOT COMPLETE merely because a report, source register, plan, handoff, or other document was created.
+
+Each window must contain real work within its assigned scope and a directly inspectable result in the corresponding work window. Acceptable evidence depends on the task and may include:
+- a running application screen or interactive UI with the relevant workflow exercised;
+- executable source code plus build/test output;
+- a live API or service with successful request/response and health checks;
+- an actual data ingestion, transformation, retrieval, or package operation with observable output;
+- a real integration test or account-side operation with verifiable evidence.
+
+Documents may preserve decisions and evidence, but are supporting records only and never substitute for the working deliverable.
+
+### Window acceptance gate
+A window may be marked COMPLETE only when all are true:
+1. The correct window/work package is identifiable and remains accessible.
+2. Scope-specific implementation or operation was actually performed.
+3. The user-visible result is displayed in that window or a directly linked live preview/runtime.
+4. The relevant workflow was exercised, not merely described.
+5. Verification output is captured (test result, API response, runtime status, or equivalent).
+6. The controlling route is updated additively with exact evidence and links.
+7. The next window can consume the actual working output, not only a handoff document.
+
+If any condition is missing, status must be BLOCKED, INCONCLUSIVE, or WORK IN PROGRESS; do not count it in execution completion.
+
+### Reclassification under the new acceptance gate
+- Window 01: RESEARCH ARTIFACTS PRESENT; NOT ACCEPTED AS A COMPLETE WORKING WINDOW under this newly clarified gate. Its research record remains retained.
+- Window 02: SOURCE REVIEW ARTIFACTS PRESENT; NOT ACCEPTED AS A COMPLETE WORKING WINDOW under this newly clarified gate. Its report and handoff remain retained.
+- Windows 03–50: NOT STARTED under the new acceptance gate.
+- The historical completion claims in Sections 5, 8, and 9 remain preserved as historical records; this section is the current operational acceptance rule and does not erase those claims.
+
+### Operational control
+- Do not create document-only windows.
+- Do not mark a window complete based on a commit alone.
+- Keep all existing files, commits, reports, and handoffs.
+- Continue the 50-window route as one cumulative execution history.
+- A window's actual work output must be shown in the relevant window before advancing the acceptance cursor.
+- Where the required Cloudflare/account/runtime capability is unavailable, record the exact blocker and continue with independent, in-scope work that does not misrepresent the blocked result.
