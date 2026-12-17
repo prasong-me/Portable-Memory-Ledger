@@ -268,3 +268,51 @@ Canonical URL:
 https://github.com/prasong-me/Portable-Memory-Ledger/blob/main/knowledge/memory-index-and-operating-context.md
 
 When the user asks to recall the consolidated memory, use this file as the index and retrieve the original seven source files for detailed or exact claims. Keep this file current through explicit, evidence-backed updates; do not silently overwrite source documents.
+
+## 9. Memory Retrieval Protocol (Cross-Chat Continuity)
+
+### Purpose
+Use this protocol whenever the user asks to recall remembered information, refers to prior work, or continues a workflow from another conversation. The canonical Memory Index is the entry point; it is not a substitute for original evidence.
+
+### Retrieval routing
+1. Classify the request:
+   - General overview / recall → read this Memory Index.
+   - Specific technical detail → fetch the relevant original source file and exact section.
+   - Current operational status → inspect the live system with the appropriate connected tool and perform read-back.
+   - Historical decision or prior action → retrieve the relevant Process Log, commit, or evidence record.
+2. Check that the source supports the answer.
+3. Distinguish historical state from current state.
+4. Answer with the relevant source and evidence status.
+5. If sources conflict, show the conflict and mark it unresolved until verified; do not silently choose one.
+6. If no source supports a claim, say UNKNOWN or BLOCKED as appropriate; do not guess.
+
+### Required status vocabulary
+- OBSERVED: directly inspected in a source or system.
+- DECLARED: stated by the user or recorded, but not independently verified.
+- UNKNOWN: insufficient information or evidence.
+- BLOCKED: a specific check or action cannot proceed due to missing permission, access, dependency, or evidence.
+
+Keep work states distinct: PLANNED, DISPATCHED, EXECUTED, VERIFIED. EXECUTED is not VERIFIED. A PASS claim requires read-back or other appropriate verification evidence.
+
+### Source hierarchy and separation
+- Memory Index: navigation and consolidated operating context.
+- Original knowledge files: detailed technical claims and source material.
+- Process Log / commit history / evidence ledger: historical actions and decisions.
+- Live connected tools: current state.
+- Keep original source material separate from synthesized analysis.
+- Preserve the seven original knowledge files; do not modify them merely to update this index.
+- Record dates and source references for material updates.
+
+### Cross-chat continuity
+When the user returns in a new chat and asks about remembered material:
+- Start by retrieving this canonical file:
+  `prasong-me/Portable-Memory-Ledger` → `main` → `knowledge/memory-index-and-operating-context.md`
+- Canonical URL:
+  https://github.com/prasong-me/Portable-Memory-Ledger/blob/main/knowledge/memory-index-and-operating-context.md
+- Then retrieve only the original files needed for the specific question.
+- Do not ask the user to repeat information already present here or in accessible prior context.
+- Be transparent: saved memory and this index support continuity, but exact line-level details must be re-read from the source; do not claim perfect verbatim recall.
+
+### User's stated continuity test
+The user intends to disconnect and return in a new chat to test whether this context can be recalled. On return, apply this protocol immediately and identify the canonical storage location without requiring the user to resend the link.
+
