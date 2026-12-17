@@ -316,3 +316,16 @@ When the user returns in a new chat and asks about remembered material:
 ### User's stated continuity test
 The user intends to disconnect and return in a new chat to test whether this context can be recalled. On return, apply this protocol immediately and identify the canonical storage location without requiring the user to resend the link.
 
+
+
+## 10. Knowledge Storage & Retrieval Architecture
+
+A separate synthesized architecture analysis was added on 2026-12-18:
+
+- File: `knowledge/knowledge-storage-retrieval-architecture-and-iterative-analysis.md`
+- Scope: separated storage domains S1–S8; retrieval stages R1–R10; intake, persistence, read-back and verification; source routing; storage/retrieval failure modes; cross-system error propagation; GitHub outage fallback states; integrated architecture; iterative analysis and verification matrix.
+- Status: analysis recorded; implementation and runtime verification are explicitly NOT VERIFIED.
+- Governing method: Multi-Tab Iterative Analysis Loop.
+- Preserve the seven original knowledge source files unchanged.
+
+Use this document as the detailed design record. The Memory Index remains the navigation entry point; fetch the architecture document for its full contents. Do not interpret its design proposals as evidence of deployed functionality.
