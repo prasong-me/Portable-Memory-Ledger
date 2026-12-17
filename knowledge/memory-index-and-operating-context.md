@@ -329,3 +329,13 @@ A separate synthesized architecture analysis was added on 2026-12-18:
 - Preserve the seven original knowledge source files unchanged.
 
 Use this document as the detailed design record. The Memory Index remains the navigation entry point; fetch the architecture document for its full contents. Do not interpret its design proposals as evidence of deployed functionality.
+
+
+## 11. User-Directed Document Alignment (2026-12-18)
+
+- Governing principle: the user defines commands, intended results, priorities, and direction. Execute clear user instructions directly.
+- Do not add assistant-created generic headings, fields, workflows, or repeated prompts that function as scope restrictions, prohibitions, limitations, cautions, restrictions, or approval gates. Treat these as one class of unnecessary assistant-imposed control language and remove equivalent formulations across relevant documents.
+- Preserve factual engineering behavior, actual dependencies/failures, and historical status evidence; distinguish those facts from assistant-created control language.
+- Detailed work record, edited-file inventory, evidence state, and remaining follow-up: `knowledge/user-directed-document-alignment-2026-12-18.md`.
+- The 2026-12-18 Library alignment work is partial: 12 files were uploaded; read-back verification applies only to inspected files/sections; the escaped Rootbook source copy upload was throttled; several residual passages and other governance documents remain to be aligned.
+- Canonical record: https://github.com/prasong-me/Portable-Memory-Ledger/blob/main/knowledge/user-directed-document-alignment-2026-12-18.md
